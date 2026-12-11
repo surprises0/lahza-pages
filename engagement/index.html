@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطوبة عمر ونور 💍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(180deg,#fffaf2 0%,#fdf0e2 50%,#fbe7d3 100%);color:#4a3421;overflow-x:hidden;min-height:100vh}
+.spark{position:fixed;z-index:1;pointer-events:none;color:#d9a441;animation:sparkle 2.6s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:.1;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(40deg)}}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:60}
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(180deg,#fffaf2,#fbe7d3);transition:opacity .9s ease,visibility .9s;cursor:pointer;text-align:center;padding:24px}
+#gate.open{opacity:0;visibility:hidden}
+.ring{font-size:112px;animation:floaty 2.6s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(185,134,32,.4))}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(4deg)}}
+#gate h2{font-size:34px;font-weight:900;color:#9a6b1e}
+#gate p{font-size:19px;color:#8a6a45}
+.pulse-btn{background:linear-gradient(135deg,#e3b959,#b98620);color:#fff;border:none;font-family:inherit;font-weight:900;font-size:21px;padding:16px 44px;border-radius:999px;cursor:pointer;animation:pulse 1.8s ease-in-out infinite;box-shadow:0 14px 36px rgba(185,134,32,.45)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:56px 22px 40px;text-align:center}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform .9s ease}
+.reveal.show{opacity:1;transform:none}
+.basmala{font-family:'Amiri',serif;font-size:26px;color:#9a6b1e}
+.names{font-size:56px;font-weight:900;line-height:1.5;margin:12px 0 4px;background:linear-gradient(90deg,#b98620,#e9c979,#9a6b1e,#e9c979,#b98620);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.4s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.amp{font-size:40px}
+.sub{font-size:20px;color:#8a6a45;font-weight:700}
+.frame{margin:34px 0;border:2px solid #e3b959;border-radius:28px;padding:8px;background:rgba(255,255,255,.55);box-shadow:0 24px 54px rgba(154,107,30,.18)}
+.frame-in{border:1px solid #ecd29a;border-radius:22px;padding:28px 22px}
+.frame h3{font-size:27px;font-weight:900;color:#9a6b1e;margin-bottom:12px}
+.frame p{font-size:19px;line-height:2.05;color:#5c422a}
+.date-big{font-size:44px;font-weight:900;color:#b98620;line-height:1.3}
+.count{display:flex;gap:12px;justify-content:center;margin-top:20px}
+.unit{background:#fff;border:1px solid #ecd29a;border-radius:20px;padding:14px 0;width:92px;box-shadow:0 14px 32px rgba(154,107,30,.14)}
+.unit b{display:block;font-size:34px;font-weight:900;color:#b98620;line-height:1.1}
+.unit span{font-size:15px;color:#8a6a45;font-weight:700}
+.big-btn{background:linear-gradient(135deg,#e3b959,#b98620);color:#fff;border:none;font-family:inherit;font-weight:900;font-size:22px;padding:18px 46px;border-radius:999px;cursor:pointer;box-shadow:0 16px 40px rgba(185,134,32,.5);transition:transform .25s}
+.big-btn:active{transform:scale(.95)}
+#secret{max-height:0;overflow:hidden;transition:max-height 1s ease}
+#secret.show{max-height:460px}
+footer{margin-top:44px;font-size:15px;color:#a98a5f;line-height:1.9}
+footer b{color:#b98620;letter-spacing:3px}
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas>
+
+<div id="gate">
+  <div class="ring">💍</div>
+  <h2>عندنا خبر حلو</h2>
+  <p>دوسوا وافتحوا الدعوة</p>
+  <button class="pulse-btn">افتحوا الدعوة ✨</button>
+</div>
+
+<main>
+  <section class="reveal">
+    <p class="basmala">بسم الله الرحمن الرحيم</p>
+    <div class="names">عمر <span class="amp">💍</span> نور</div>
+    <p class="sub">بكل الحب، بندعوكم تشاركونا فرحتنا</p>
+  </section>
+
+  <section class="frame reveal"><div class="frame-in">
+    <h3>🎉 حفل الخطوبة</h3>
+    <p class="date-big">الجمعة 14 فبراير</p>
+    <p>الساعة 8 مساءً<br>قاعة الياسمين — على الكورنيش</p>
+    <div class="count">
+      <div class="unit"><b id="d">0</b><span>يوم</span></div>
+      <div class="unit"><b id="h">0</b><span>ساعة</span></div>
+      <div class="unit"><b id="m">0</b><span>دقيقة</span></div>
+      <div class="unit"><b id="s">0</b><span>ثانية</span></div>
+    </div>
+    <p style="margin-top:14px;font-size:16px">فاضل على فرحتنا...</p>
+  </div></section>
+
+  <section class="frame reveal"><div class="frame-in">
+    <h3>💌 كلمة من القلب</h3>
+    <p>من أول مرة شفتك وأنا عارف إنك نصيبي. النهارده بنبدأ أول خطوة في عمرنا مع بعض، ووجودكم حوالينا هيكمل فرحتنا. مستنيينكم تنورونا.</p>
+  </div></section>
+
+  <section class="reveal">
+    <button class="big-btn" id="yesBtn">💍 قالها أيوه</button>
+    <div id="secret">
+      <div class="frame"><div class="frame-in">
+        <h3>🥹 هي قالت أيوه</h3>
+        <p>وبدأت الحكاية اللي هتكمل العمر كله. عقبال عندكم جميعًا ❤️</p>
+      </div></div>
+    </div>
+  </section>
+
+  <footer><b>SURPRISES</b><br>صفحات مفاجأة بتتعمل بحب، للي بنحبهم</footer>
+</main>
+
+<script>
+// sparkles
+for(let i=0;i<42;i++){const s=document.createElement('div');s.className='spark';s.textContent='✦';s.style.left=Math.random()*97+'%';s.style.top=Math.random()*97+'%';s.style.fontSize=(12+Math.random()*22)+'px';s.style.animationDelay=(Math.random()*2.6)+'s';document.body.appendChild(s);}
+// petals
+const cv=document.getElementById('petals'),cx=cv.getContext('2d');let parts=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',resize);resize();
+function burst(n,x,y){for(let i=0;i<n;i++){parts.push({x:x??Math.random()*cv.width,y:y??-20,vx:(Math.random()-.5)*6,vy:1.5+Math.random()*3.4,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.25,s:7+Math.random()*9,c:['#f6d8a8','#eec27f','#f9e7c8','#e3b959','#f8bbd0'][i%5]});}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+30);for(const p of parts){p.x+=p.vx+Math.sin(p.y/42)*1.1;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.beginPath();cx.ellipse(0,0,p.s,p.s*.55,0,0,Math.PI*2);cx.fill();cx.restore();}requestAnimationFrame(tick);}tick();
+// countdown to next Feb 14 20:00
+function target(){const now=new Date();let t=new Date(now.getFullYear(),1,14,20,0,0);if(t<now)t=new Date(now.getFullYear()+1,1,14,20,0,0);return t.getTime();}
+function upd(){let diff=Math.max(0,target()-Date.now());const d=Math.floor(diff/864e5);diff%=864e5;const h=Math.floor(diff/36e5);diff%=36e5;const m=Math.floor(diff/6e4);const s=Math.floor(diff%6e4/1e3);
+document.getElementById('d').textContent=d;document.getElementById('h').textContent=h;document.getElementById('m').textContent=m;document.getElementById('s').textContent=s;}
+upd();setInterval(upd,1000);
+// gate
+document.getElementById('gate').addEventListener('click',function(){this.classList.add('open');burst(90);setTimeout(()=>burst(70),500);});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// yes button
+document.getElementById('yesBtn').addEventListener('click',e=>{burst(120,e.clientX,e.clientY);document.getElementById('secret').classList.add('show');setTimeout(()=>burst(90),450);});
+</script>
+</body>
+</html>
