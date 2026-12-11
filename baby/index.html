@@ -1,289 +1,111 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أهلًا بيك يا يوسف 👶</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#1d3a52;--accent:#0288d1;--accent2:#7fd4f7;--card:rgba(255,255,255,.85);--border:#b3e5fc;--soft:#5b7d99;--btnink:#ffffff}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أهلًا بيك يا آدم 👶</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Cairo',sans-serif;color:var(--ink);overflow-x:hidden;min-height:100vh;background:linear-gradient(180deg,#f2fbff 0%,#dff3fe 50%,#cdeffd 100%);background-size:220% 220%;animation:bgShift 16s ease-in-out infinite}
-@keyframes bgShift{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
-#progress{position:fixed;top:0;right:0;height:5px;width:0;z-index:80;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:0 0 0 6px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
-.floater{position:fixed;bottom:-70px;z-index:1;pointer-events:none;opacity:.8;animation:floatUp linear infinite;will-change:transform}
-@keyframes floatUp{to{transform:translateY(-120vh) rotate(26deg)}}
-.orb{position:fixed;border-radius:50%;filter:blur(46px);z-index:0;pointer-events:none;opacity:.5;animation:orbFloat 11s ease-in-out infinite}
-@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-34px,44px) scale(1.18)}}
-/* gate */
-#gate{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:26px;cursor:pointer;background:linear-gradient(180deg,#f2fbff,#d6f0fe);transition:opacity .9s ease,visibility .9s}
-#gate.open{opacity:0;visibility:hidden}
-.gate-emoji{font-size:118px;line-height:1.15;animation:gateBounce 1.7s ease-in-out infinite;filter:drop-shadow(0 20px 36px rgba(0,0,0,.35))}
-@keyframes gateBounce{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-24px) rotate(4deg) scale(1.06)}}
-#gate h2{font-size:36px;font-weight:900;color:var(--accent)}
-#gate p{font-size:19px;font-weight:600;color:var(--soft)}
-.pulse-btn{background:linear-gradient(135deg,#4fc3f7,#0288d1);color:var(--btnink);border:none;font-family:inherit;font-weight:900;font-size:22px;padding:17px 48px;border-radius:999px;cursor:pointer;animation:pulse 1.8s ease-in-out infinite;box-shadow:0 16px 40px rgba(0,0,0,.28)}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:54px 20px 42px;text-align:center}
-section{margin:0 0 8px}
-.reveal{opacity:0;transition:opacity .95s cubic-bezier(.2,.7,.3,1),transform .95s cubic-bezier(.2,.7,.3,1)}
-.reveal[data-anim=up]{transform:translateY(56px)}
-.reveal[data-anim=right]{transform:translateX(64px)}
-.reveal[data-anim=left]{transform:translateX(-64px)}
-.reveal[data-anim=zoom]{transform:scale(.82)}
-.reveal[data-anim=flip]{transform:perspective(900px) rotateX(38deg) translateY(40px)}
+body{font-family:'Cairo',sans-serif;overflow-x:hidden;min-height:100vh}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:48px 20px 36px}
+section{margin:34px 0}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
 .reveal.show{opacity:1;transform:none}
-.badge{display:inline-block;background:var(--card);border:1px solid var(--border);color:var(--accent);font-weight:800;font-size:15px;padding:7px 20px;border-radius:999px;backdrop-filter:blur(6px);animation:pulse 2.6s ease-in-out infinite}
-.hero-emoji{font-size:100px;line-height:1.25;display:inline-block;animation:sway 3s ease-in-out infinite;filter:drop-shadow(0 16px 28px rgba(0,0,0,.3))}
-@keyframes sway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-12px)}}
-h1{font-size:48px;font-weight:900;line-height:1.45;margin:12px 0 8px;background:linear-gradient(90deg,#0288d1,#4fc3f7,#0277bd,#81d4fa,#0288d1);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.2s linear infinite}
-@keyframes shine{to{background-position:220% center}}
-.sub{font-size:20px;font-weight:700;color:var(--soft);line-height:1.9}
-.scroll-hint{margin-top:26px;font-size:15px;font-weight:700;color:var(--soft);animation:hintBob 1.6s ease-in-out infinite}
-@keyframes hintBob{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(9px);opacity:1}}
-.marquee{overflow:hidden;white-space:nowrap;margin:34px -20px 6px;padding:12px 0;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);background:var(--card);backdrop-filter:blur(4px)}
-.marquee-track{display:inline-block;animation:marq 20s linear infinite;font-weight:900;font-size:19px;color:var(--accent)}
-@keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
-.sec-num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#4fc3f7,#0288d1);color:var(--btnink);font-weight:900;font-size:19px;box-shadow:0 10px 24px rgba(0,0,0,.25);margin-bottom:10px;animation:pulse 3s ease-in-out infinite}
-.card{margin:30px 0;background:var(--card);border:1px solid var(--border);border-radius:28px;padding:32px 24px;backdrop-filter:blur(8px);box-shadow:0 26px 60px rgba(0,0,0,.18)}
-.card h3{font-size:29px;font-weight:900;color:var(--accent);margin-bottom:14px}
-.card p{font-size:19px;line-height:2.1;font-weight:600}
-.divider{font-size:24px;letter-spacing:14px;margin:8px 0 0;opacity:.85;animation:pulse 2.8s ease-in-out infinite}
-.counter{display:flex;gap:11px;justify-content:center;margin:24px 0 8px;flex-wrap:wrap}
-.unit{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px 0;width:102px;box-shadow:0 16px 36px rgba(0,0,0,.15);backdrop-filter:blur(6px)}
-.unit b{display:block;font-size:38px;font-weight:900;color:var(--accent);line-height:1.15;font-variant-numeric:tabular-nums}
-.unit span{font-size:15px;font-weight:700;color:var(--soft)}
-#typed{min-height:150px}
-.cursor{display:inline-block;width:3px;height:23px;background:var(--accent);vertical-align:-4px;animation:blink .8s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-/* gallery */
-.polaroids{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
-.polaroid{perspective:900px;height:238px;cursor:pointer}
-.polaroid-in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.7,.3,1.2);transform-style:preserve-3d}
-.polaroid.flipped .polaroid-in{transform:rotateY(180deg)}
-.polaroid:nth-child(odd) .polaroid-in{rotate:-2.5deg}
-.polaroid:nth-child(even) .polaroid-in{rotate:2.5deg}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:12px;padding:11px 11px 12px;box-shadow:0 20px 44px rgba(0,0,0,.22);display:flex;flex-direction:column}
-.face.back{transform:rotateY(180deg);align-items:center;justify-content:center;background:linear-gradient(135deg,#4fc3f7,#0288d1);color:var(--btnink);padding:20px}
-.face.back p{font-size:18px;font-weight:800;line-height:1.9}
-.ph{flex:1;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:56px;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.3)}
-.ph small{font-size:15px;font-weight:800;background:rgba(0,0,0,.28);padding:4px 14px;border-radius:999px}
-.polaroid figcaption{font-size:16px;font-weight:800;color:#7a5a68;margin-top:10px}
-.g1{background:linear-gradient(140deg,#f8bbd0,#ec407a)}.g2{background:linear-gradient(140deg,#ffe0b2,#fb8c00)}
-.g3{background:linear-gradient(140deg,#c5cae9,#5c6bc0)}.g4{background:linear-gradient(140deg,#b2dfdb,#00897b)}
-.g5{background:linear-gradient(140deg,#e1bee7,#8e24aa)}.g6{background:linear-gradient(140deg,#ffecb3,#ffb300)}
-/* flip cards */
-.flips{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
-.flip{perspective:900px;height:196px;cursor:pointer}
-.flip-in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.7,.3,1.2);transform-style:preserve-3d}
-.flip.flipped .flip-in{transform:rotateY(180deg)}
-.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;box-shadow:0 20px 44px rgba(0,0,0,.18)}
-.fface.front{background:var(--card);border:1px solid var(--border);backdrop-filter:blur(6px)}
-.fface.front .e{font-size:52px;animation:sway 3.4s ease-in-out infinite}
-.fface.front b{font-size:20px;font-weight:900;color:var(--accent)}
-.fface.front span{font-size:14px;font-weight:700;color:var(--soft)}
-.fface.back{transform:rotateY(180deg);background:linear-gradient(135deg,#4fc3f7,#0288d1);color:var(--btnink)}
-.fface.back p{font-size:17px;font-weight:800;line-height:1.95}
-/* timeline */
-.timeline{text-align:right;position:relative;padding-right:30px;margin-top:6px}
-.timeline::before{content:'';position:absolute;right:9px;top:10px;bottom:10px;width:4px;border-radius:4px;background:linear-gradient(var(--accent2),var(--accent))}
-.moment{position:relative;margin:26px 0;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px 20px;backdrop-filter:blur(6px);box-shadow:0 16px 38px rgba(0,0,0,.13)}
-.moment::before{content:'🧸';position:absolute;right:-34px;top:16px;font-size:17px;animation:pulse 2.4s ease-in-out infinite}
-.moment b{color:var(--accent);font-size:19px;font-weight:900}
-.moment p{font-size:17px;line-height:1.95;font-weight:600;margin-top:4px}
-/* envelopes */
-.envs{display:flex;flex-direction:column;gap:16px;margin-top:8px}
-.env{border:1px solid var(--border);background:var(--card);border-radius:22px;padding:20px;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 16px 38px rgba(0,0,0,.13);transition:transform .3s}
-.env:active{transform:scale(.97)}
-.env .env-head{font-size:21px;font-weight:900;color:var(--accent)}
-.env .env-body{max-height:0;overflow:hidden;transition:max-height .8s ease,margin .8s}
-.env.open .env-body{max-height:220px;margin-top:12px}
-.env .env-body p{font-size:18px;line-height:2;font-weight:600}
-/* game */
-#gameHeart{font-size:104px;line-height:1.3;background:none;border:none;cursor:pointer;animation:heartbeat 1.6s ease-in-out infinite;filter:drop-shadow(0 16px 30px rgba(0,0,0,.3));transition:transform .15s}
-#gameHeart:active{transform:scale(1.22)}
-@keyframes heartbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.14)}36%{transform:scale(1)}54%{transform:scale(1.09)}}
-#gameCount{font-size:34px;font-weight:900;color:var(--accent)}
-#gameMsg{font-size:18px;font-weight:700;color:var(--soft);min-height:34px}
-/* customization */
-.custom{border:2px solid var(--accent);position:relative;overflow:hidden}
-.custom::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,var(--border),transparent 30%);animation:spinGlow 7s linear infinite;opacity:.55}
-@keyframes spinGlow{to{transform:rotate(360deg)}}
-.custom>*{position:relative;z-index:1}
-.checks{text-align:right;display:flex;flex-direction:column;gap:14px;margin-top:6px}
-.check{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px 18px;font-size:18px;font-weight:800;backdrop-filter:blur(6px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
-.check .ic{font-size:30px;animation:sway 3s ease-in-out infinite}
-.check small{display:block;font-size:14px;font-weight:600;color:var(--soft)}
-.big-btn{background:linear-gradient(135deg,#4fc3f7,#0288d1);color:var(--btnink);border:none;font-family:inherit;font-weight:900;font-size:23px;padding:19px 48px;border-radius:999px;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,.3);transition:transform .25s;animation:pulse 2.2s ease-in-out infinite}
-.big-btn:active{transform:scale(.94)}
-.cta{display:inline-block;text-decoration:none;margin-top:20px}
-#secret{max-height:0;overflow:hidden;transition:max-height 1.1s ease}
-#secret.show{max-height:640px}
-footer{margin-top:48px;font-size:15px;font-weight:600;color:var(--soft);line-height:2}
-footer b{color:var(--accent);letter-spacing:3px}
-</style>
-</head>
-<body>
-<div id="progress"></div>
-<canvas id="fx"></canvas>
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.amb{position:fixed;bottom:-50px;z-index:1;pointer-events:none;opacity:.65;animation:rise linear infinite;will-change:transform}
+@keyframes rise{to{transform:translateY(-115vh) rotate(20deg)}}
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;cursor:pointer;transition:opacity .7s ease,visibility .7s}
+#gate.open{opacity:0;visibility:hidden}
+.gate-emoji{font-size:104px;animation:bounce 1.7s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+.btn{display:inline-block;border:none;font-family:inherit;font-weight:900;font-size:20px;padding:15px 40px;border-radius:999px;cursor:pointer;text-decoration:none;animation:pulse 1.9s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.btn:active{transform:scale(.95)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pol{perspective:700px;height:196px;cursor:pointer}
+.pol-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.pol.flip .pol-in{transform:rotateY(180deg)}
+.pol-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:10px;padding:9px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.pol-back{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:17px;line-height:1.8;padding:16px}
+.ph{height:132px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:38px;color:#fff;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.ph small{font-size:14px}
+.pol figcaption{text-align:center;font-weight:700;font-size:15px;margin-top:8px;color:#555}
+.custom{border-radius:26px;padding:28px 22px;text-align:center}
+.custom h3{font-size:27px;font-weight:900;margin-bottom:8px}
+.custom>p{font-size:17px;line-height:1.9;margin-bottom:18px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:right}
+.check{border-radius:16px;padding:14px;font-weight:800;font-size:16px;line-height:1.6}
+.check span{display:block;font-size:26px;margin-bottom:4px}
+.check small{display:block;font-weight:600;font-size:13.5px;opacity:.75}
+.cta{text-align:center}
+.secret{opacity:0;transform:translateY(16px) scale(.97);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.secret.show{opacity:1;transform:none;pointer-events:auto}
+footer{text-align:center;margin-top:40px;font-size:14.5px;line-height:1.9;opacity:.85}
+footer b{letter-spacing:3px}
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flip{perspective:700px;height:150px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;font-weight:900;font-size:18px}
+.ff small{font-weight:700;font-size:15px;line-height:1.7}
+.fb{transform:rotateY(180deg)}
 
-<div id="gate">
-  <div class="gate-emoji">🍼</div>
-  <h2>في ضيف صغير وصل</h2>
-  <p>أحلى خبر في الدنيا، دوسوا وشوفوه</p>
-  <button class="pulse-btn">افتحوا المفاجأة 👶</button>
-</div>
-
+body{background:linear-gradient(180deg,#eaf7ff,#fff6e8);color:#274b63}
+#gate{background:linear-gradient(180deg,#eaf7ff,#ffeedd)}
+#gate h2{font-size:36px;font-weight:900;color:#1d7ab8}#gate p{color:#5b8299;font-size:18px}
+#gate .btn{background:linear-gradient(135deg,#4db6e8,#1d7ab8);color:#fff}
+.hero{text-align:center;padding-top:20px;position:relative}
+.blob{position:absolute;border-radius:50%;opacity:.5;z-index:-1}
+.b1{width:220px;height:220px;background:#bfe6fb;top:-40px;right:-70px}
+.b2{width:170px;height:170px;background:#ffe3b3;top:150px;left:-60px}
+.b3{width:120px;height:120px;background:#ffd9e8;top:300px;right:-30px}
+.baby-emoji{font-size:100px;display:inline-block;animation:bounce 2.2s ease-in-out infinite}
+.hero h1{font-size:56px;font-weight:900;color:#1565a0;line-height:1.35}
+.hero .sub{font-size:20px;color:#5b8299;font-weight:700;line-height:1.9}
+.pill{display:inline-block;background:#fff;border:3px solid #bfe6fb;color:#1d7ab8;font-weight:900;padding:8px 24px;border-radius:999px}
+.counter{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.unit{background:#fff;border:3px solid #d6efff;border-radius:26px;padding:14px 0;width:92px}
+.unit b{display:block;font-size:33px;font-weight:900;color:#1d7ab8;line-height:1.1}
+.unit span{font-size:14px;color:#5b8299;font-weight:700}
+.card{background:#fff;border:3px solid #e3f2fd;border-radius:34px;padding:28px 24px}
+.card h3,.sec-title{font-size:29px;font-weight:900;color:#1565a0;text-align:center;margin-bottom:12px}
+.card p{font-size:18.5px;line-height:2.05;color:#3d637c}
+.game{text-align:center}
+#bottleBtn{font-size:100px;background:none;border:none;cursor:pointer;animation:bounce 2.4s ease-in-out infinite}
+#feedCount{font-size:22px;font-weight:900;color:#1d7ab8}
+#feedMsg{color:#5b8299;font-weight:700;min-height:30px;margin-top:6px}
+.ff{background:#fff;border:3px solid #bfe6fb;color:#1565a0;border-radius:30px}
+.fb{background:linear-gradient(150deg,#4db6e8,#1d7ab8);color:#fff;border:none}
+.pol-face{border-radius:22px}.pol figcaption{color:#5b8299}.pol-back{color:#1565a0;background:#eaf7ff}
+</style></head><body><canvas id="fx"></canvas><div class="amb" style="left:4%;font-size:15px;animation-duration:11.0s;animation-delay:0.0s">🫧</div><div class="amb" style="left:12%;font-size:21px;animation-duration:12.3s;animation-delay:-1.7s">⭐</div><div class="amb" style="left:20%;font-size:27px;animation-duration:13.6s;animation-delay:-3.4s">☁️</div><div class="amb" style="left:28%;font-size:33px;animation-duration:14.9s;animation-delay:-5.1s">🫧</div><div class="amb" style="left:36%;font-size:15px;animation-duration:16.2s;animation-delay:-6.8s">⭐</div><div class="amb" style="left:44%;font-size:21px;animation-duration:17.5s;animation-delay:-8.5s">☁️</div><div class="amb" style="left:52%;font-size:27px;animation-duration:18.8s;animation-delay:-10.2s">🫧</div><div class="amb" style="left:60%;font-size:33px;animation-duration:20.1s;animation-delay:-11.9s">⭐</div><div class="amb" style="left:68%;font-size:15px;animation-duration:21.4s;animation-delay:-13.6s">☁️</div><div class="amb" style="left:76%;font-size:21px;animation-duration:22.700000000000003s;animation-delay:-15.299999999999999s">🫧</div><div class="amb" style="left:84%;font-size:27px;animation-duration:24.0s;animation-delay:-17.0s">⭐</div><div class="amb" style="left:92%;font-size:33px;animation-duration:25.3s;animation-delay:-18.7s">☁️</div><div id="gate"><div class="gate-emoji">🍼</div><h2>في ضيف صغير وصل</h2><p>دوسوا وافتحوا المفاجأة</p><button class="btn">افتحوا المفاجأة 👶</button></div>
 <main>
-  <section class="reveal" data-anim="zoom">
-    <span class="badge">👶 أهلًا بالدنيا يا صغير 👶</span><br>
-    <span class="hero-emoji">👶</span>
-    <h1>أهلًا بيك<br>يا يوسف</h1>
-    <p class="sub">نورت الدنيا يا صغير، وملأت قلوبنا فرحة ما تتوصفش 💙</p>
-    <div class="scroll-hint">انزلي تحت، المفاجأة لسه بتبدأ 👇</div>
-  </section>
-
-  <div class="marquee"><div class="marquee-track">👶 أهلًا بيوسف ✦ 🍼 نورت الدنيا ✦ 💙 مبروك المولود ✦ 🧸 👶 أهلًا بيوسف ✦ 🍼 نورت الدنيا ✦ 💙 مبروك المولود ✦ 🧸 </div></div>
-
-  <section class="card reveal" data-anim="up">
-    <span class="sec-num">١</span>
-    <h3>⏳ عمر يوسف دلوقتي</h3>
-    <div class="counter">
-      <div class="unit"><b id="d">0</b><span>يوم</span></div>
-      <div class="unit"><b id="h">0</b><span>ساعة</span></div>
-      <div class="unit"><b id="m">0</b><span>دقيقة</span></div>
-      <div class="unit"><b id="s">0</b><span>ثانية</span></div>
-    </div>
-    <p>وكل ثانية بيكبر قدام عينينا وبيحلى أكتر 💙</p>
-  </section>
-
-  <div class="divider">☁️ 🍼 ☁️ 👶 ☁️</div>
-
-  <section class="card reveal" data-anim="right">
-    <span class="sec-num">٢</span>
-    <h3>💌 رسالة ليوسف</h3>
-    <p id="typedWrap"><span id="typed"></span><span class="cursor"></span></p>
-  </section>
-
-  <section class="card reveal" data-anim="left">
-    <span class="sec-num">٣</span>
-    <h3>📸 أول صور يوسف</h3>
-    <p style="margin-bottom:18px">دوسي على أي صورة عشان تقلب وتشوفي اللي وراها 👆</p>
-    <div class="polaroids"><figure class="polaroid"><div class="polaroid-in"><div class="face"><div class="ph g1">👶<small>صورتكم هنا 📸</small></div><figcaption>أول صورة</figcaption></div><div class="face back"><p>أول مرة شفنا وشك يا صغير</p></div></div></figure><figure class="polaroid"><div class="polaroid-in"><div class="face"><div class="ph g2">😴<small>صورتكم هنا 📸</small></div><figcaption>نوم الملايكة</figcaption></div><div class="face back"><p>نايم في أمان وقلوبنا صاحية تحرسك</p></div></div></figure><figure class="polaroid"><div class="polaroid-in"><div class="face"><div class="ph g3">🍼<small>صورتكم هنا 📸</small></div><figcaption>أول رضعة</figcaption></div><div class="face back"><p>أصغر إيد تمسك إيدنا وتسرق قلبنا</p></div></div></figure><figure class="polaroid"><div class="polaroid-in"><div class="face"><div class="ph g4">😊<small>صورتكم هنا 📸</small></div><figcaption>أول ابتسامة</figcaption></div><div class="face back"><p>ابتسامة صغيرة قلبت البيت كله فرحة</p></div></div></figure><figure class="polaroid"><div class="polaroid-in"><div class="face"><div class="ph g5">🧸<small>صورتكم هنا 📸</small></div><figcaption>مع الدبدوب</figcaption></div><div class="face back"><p>أول صاحب ليك في الدنيا</p></div></div></figure><figure class="polaroid"><div class="polaroid-in"><div class="face"><div class="ph g6">👨‍👩‍👦<small>صورتكم هنا 📸</small></div><figcaption>في حضن ماما وبابا</figcaption></div><div class="face back"><p>أأمن مكان في الدنيا كلها</p></div></div></figure></div>
-  </section>
-
-  <div class="marquee"><div class="marquee-track">👶 أهلًا بيوسف ✦ 🍼 نورت الدنيا ✦ 💙 مبروك المولود ✦ 🧸 👶 أهلًا بيوسف ✦ 🍼 نورت الدنيا ✦ 💙 مبروك المولود ✦ 🧸 </div></div>
-
-  <section class="card reveal" data-anim="zoom">
-    <span class="sec-num">٤</span>
-    <h3>🌟 دعواتنا ليك يا يوسف</h3>
-    <p style="margin-bottom:18px">كل كارت مخبي كلمة من قلبي، دوسي واقلبيه 💌</p>
-    <div class="flips"><div class="flip"><div class="flip-in"><div class="fface front"><span class="e">🤲</span><b>صحة وعافية</b><span>دوسي واقلبي 👆</span></div><div class="fface back"><p>ربنا يحفظك من كل سوء</p></div></div></div><div class="flip"><div class="flip-in"><div class="fface front"><span class="e">😊</span><b>ضحكة على طول</b><span>دوسي واقلبي 👆</span></div><div class="fface back"><p>وشك ما يعرفش غير الفرحة</p></div></div></div><div class="flip"><div class="flip-in"><div class="fface front"><span class="e">🧠</span><b>ذكاء ونباهة</b><span>دوسي واقلبي 👆</span></div><div class="fface back"><p>تكبر وتتعلم وتبهر الدنيا</p></div></div></div><div class="flip"><div class="flip-in"><div class="fface front"><span class="e">💪</span><b>قوة وشجاعة</b><span>دوسي واقلبي 👆</span></div><div class="fface back"><p>تبقى سند لأهلك وكل حبايبك</p></div></div></div><div class="flip"><div class="flip-in"><div class="fface front"><span class="e">🌸</span><b>قلب طيب</b><span>دوسي واقلبي 👆</span></div><div class="fface back"><p>حنية قلبك تسبقك في كل مكان</p></div></div></div><div class="flip"><div class="flip-in"><div class="fface front"><span class="e">👑</span><b>مستقبل عظيم</b><span>دوسي واقلبي 👆</span></div><div class="fface back"><p>الدنيا كلها مستنياك يا بطل</p></div></div></div></div>
-  </section>
-
-  <section class="card reveal" data-anim="up">
-    <span class="sec-num">٥</span>
-    <h3>🕰️ أول أيام يوسف</h3>
-    <div class="timeline"><div class="moment"><b>يوم الولادة</b><p>أحلى يوم في عمرنا، سمعنا صوتك فنسينا تعب الدنيا كله.</p></div><div class="moment"><b>أول ليلة في البيت</b><p>سهرنا جنبك وإحنا مش مصدقين إنك بقيت معانا.</p></div><div class="moment"><b>أول ابتسامة</b><p>ابتسمت، فالبيت كله نور وضحك معاك.</p></div><div class="moment"><b>النهارده</b><p>بتكبر قدام عينينا، وكل يوم فيك حاجة جديدة تحببنا فيك أكتر.</p></div></div>
-  </section>
-
-  <div class="divider">☁️ 🍼 ☁️ 👶 ☁️</div>
-
-  <section class="card reveal" data-anim="flip">
-    <span class="sec-num">٦</span>
-    <h3>✉️ افتحي لما...</h3>
-    <p style="margin-bottom:18px">تلات جوابات صغيرين، كل واحد لوقته</p>
-    <div class="envs"><div class="env"><div class="env-head">💌 افتحوا لما يوسف يعيط بالليل</div><div class="env-body"><p>دي مش عياط، دي مزيكا البيت الجديدة. صبرًا، هيكبر ويضحكلكم 💙</p></div></div><div class="env"><div class="env-head">💌 افتحوا لما تتعبوا من السهر</div><div class="env-body"><p>افتكروا إن الأيام دي هتعدي وتبقى أحلى ذكريات. انتوا أبطال.</p></div></div><div class="env"><div class="env-head">💌 افتح يا يوسف لما تكبر</div><div class="env-body"><p>بابا وماما حبوك من قبل ما يشوفوك، ولسه بيحبوك أكتر كل يوم.</p></div></div></div>
-  </section>
-
-  <section class="card reveal" data-anim="zoom">
-    <span class="sec-num">٧</span>
-    <h3>🍼 دوسوا على الببرونة</h3>
-    <button id="gameHeart">🍼</button>
-    <div id="gameCount">0</div>
-    <p id="gameMsg">كل دوسة بوسة ليوسف، دوسوا براحتكم</p>
-  </section>
-
-  <section class="card custom reveal" data-anim="up">
-    <span class="sec-num">٨</span>
-    <h3>✨ صفحتك بتتعمل مخصوص ليك</h3>
-    <p style="margin-bottom:20px">النموذج اللي شايفه ده مجرد بداية، صفحتك الحقيقية بتتفصل على مقاس حكايتكم بالظبط:</p>
-    <div class="checks">
-      <div class="check"><span class="ic">📸</span><div>صوركم الحقيقية<small>أحلى صور ليكم سوا بدل الصور التجريبية</small></div></div>
-      <div class="check"><span class="ic">💑</span><div>أسمائكم<small>اسمك واسم اللي بتحبه في كل مكان في الصفحة</small></div></div>
-      <div class="check"><span class="ic">💌</span><div>رسايل وكلام من قلبك<small>كلامك انت، بصياغة حلوة تليق بمشاعرك</small></div></div>
-      <div class="check"><span class="ic">📅</span><div>تاريخكم المميز<small>عداد بيحسب أيامكم أو عدّاد تنازلي لمناسبتكم</small></div></div>
-      <div class="check"><span class="ic">🎵</span><div>أغنيتكم المفضلة<small>الأغنية اللي بتفكركم ببعض تشتغل مع الصفحة</small></div></div>
-      <div class="check"><span class="ic">🎨</span><div>ألوان على ذوقك<small>ألوان وستايل يليق بالمناسبة وبشخصيتكم</small></div></div>
-    </div>
-  </section>
-
-  <section class="reveal" data-anim="zoom" style="margin-top:36px">
-    <button class="big-btn" id="secretBtn">👶 آخر مفاجأة</button>
-    <div id="secret">
-      <div class="card">
-        <h3>🤫 كلمة أخيرة</h3>
-        <p>يوسف مش بس مولود جديد، ده بداية أجمل فصل في حياتنا. ربنا يبارك فيه ويحفظه ويجعله من الصالحين، وعقبال ما نشوفه عريس قد الدنيا 💙</p>
-      </div>
-    </div>
-    <br>
-    <a class="big-btn cta" href="https://t.me/surprises0_bot" target="_blank" rel="noopener">اطلب صفحتك من البوت 💌</a>
-  </section>
-
-  <footer><b>SURPRISES</b> — صفحات مفاجأة بتتعمل بحب، للي بنحبهم</footer>
+<section class="hero reveal"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<span class="pill">👶 أهلًا بالدنيا</span><br><span class="baby-emoji">👶</span>
+<h1>أهلًا بيك<br>يا آدم</h1>
+<p class="sub">نورت بيتنا وقلوبنا،<br>يا أحلى هدية من ربنا</p>
+<div class="counter"><div class="unit"><b id="d">0</b><span>يوم</span></div><div class="unit"><b id="h">0</b><span>ساعة</span></div><div class="unit"><b id="m">0</b><span>دقيقة</span></div><div class="unit"><b id="s">0</b><span>ثانية</span></div></div>
+<p class="sub" style="margin-top:12px;font-size:16px">عمر آدم من يوم ما نورنا</p></section>
+<section class="card reveal"><h3>💌 أهلًا بيك يا صغيري</h3><p>من أول ما سمعنا صوتك والبيت بقى له روح تانية. كل يوم معاك اكتشاف جديد: أول نظرة، أول حركة، وأول ضحكة جاية في الطريق. ربنا يحفظك ويبارك فيك ويخليك لينا يا آدم.</p></section>
+<section class="game reveal"><h3 class="sec-title">🍼 رضّع آدم</h3>
+<button id="bottleBtn" aria-label="رضع آدم">🍼</button>
+<p id="feedCount">رضّعته 0 مرة</p><p id="feedMsg">دوس على الببرونة ورضّعه</p></section>
+<section class="reveal"><h3 class="sec-title">🌟 دعواتنا ليه</h3><div class="flip-grid"><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">🌙</span>نوم هادي<small>دوس واقلب</small></div><div class="ff fb"><small>ينام في حضنكم مطمن</small></div></div></div><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">😊</span>ضحكة حلوة<small>دوس واقلب</small></div><div class="ff fb"><small>أول ضحكة تنور البيت</small></div></div></div><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">🌱</span>يكبر بصحة<small>دوس واقلب</small></div><div class="ff fb"><small>يكبر قدام عينيكم بالعافية</small></div></div></div><div class="flip"><div class="flip-in"><div class="ff"><span style="font-size:38px">💖</span>حب كبير<small>دوس واقلب</small></div><div class="ff fb"><small>محبوب من كل اللي حواليه</small></div></div></div></div></section>
+<section class="reveal"><h3 class="sec-title">📸 أول ذكرياته</h3><div class="gallery"><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#bfe6fb,#4db6e8)">👶<small>صورتكم هنا 📸</small></div><figcaption>أول صورة</figcaption></div><div class="pol-face pol-back">أحلى وش في الدنيا</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#ffe3b3,#ffb74d)">🍼<small>صورتكم هنا 📸</small></div><figcaption>أول رضعة</figcaption></div><div class="pol-face pol-back">بالهنا والشفا يا بطل</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#ffd9e8,#f48fb1)">💤<small>صورتكم هنا 📸</small></div><figcaption>نومة هادية</figcaption></div><div class="pol-face pol-back">نام يا حبيبي نام</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#c8f2dc,#4cc38a)">🌱<small>صورتكم هنا 📸</small></div><figcaption>بيكبر</figcaption></div><div class="pol-face pol-back">كل يوم بيكبر قدامنا</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#d6efff,#7cc7f0)">☁️<small>صورتكم هنا 📸</small></div><figcaption>ملاك صغير</figcaption></div><div class="pol-face pol-back">ملاك نزل عندنا</div></div></figure><figure class="pol"><div class="pol-in"><div class="pol-face"><div class="ph" style="background:linear-gradient(140deg,#fff0c9,#f6c453)">⭐<small>صورتكم هنا 📸</small></div><figcaption>نجمنا</figcaption></div><div class="pol-face pol-back">نجم البيت كله</div></div></figure></div></section>
+<section class="custom reveal" style="background:linear-gradient(160deg,#ffffff,#eaf7ff)"><h3>✨ صفحتك بتتعمل مخصوص ليك</h3><p>النموذج اللي شايفه ده مجرد بداية، صفحتك الحقيقية بتتفصل على مقاس حكايتكم بالظبط:</p><div class="checks"><div class="check" style="background:#f2faff"><span>📸</span>صوركم الحقيقية<small>أحلى صور ليكم سوا بدل الصور التجريبية</small></div><div class="check" style="background:#f2faff"><span>💑</span>أسمائكم<small>اسمك واسم اللي بتحبه في كل مكان</small></div><div class="check" style="background:#f2faff"><span>💌</span>رسايل وكلام من قلبك<small>كلامك انت بصياغة حلوة تليق بمشاعرك</small></div><div class="check" style="background:#f2faff"><span>📅</span>تاريخكم المميز<small>عداد بيحسب أيامكم أو عدّاد تنازلي لمناسبتكم</small></div><div class="check" style="background:#f2faff"><span>🎵</span>أغنيتكم المفضلة<small>الأغنية اللي بتفكركم ببعض</small></div><div class="check" style="background:#f2faff"><span>🎨</span>ألوان على ذوقك<small>التصميم كله بيتظبط على ذوقكم</small></div></div></section>
+<section class="cta reveal"><div class="card secret show"><h3>💖 آخر كلمة</h3><p style="text-align:center">أهلًا بيك في الدنيا يا آدم، بيتك وقلوبنا مفتوحين ليك على طول. بنحبك قد الدنيا كلها 👶❤️</p></div><p style="margin:22px 0"><a class="btn" style="background:linear-gradient(135deg,#4db6e8,#1d7ab8);color:#fff" href="https://t.me/surprises0_bot">اطلب صفحتك من البوت 💌</a></p></section>
+<footer><b>SURPRISES</b><br>صفحات مفاجأة بتتعمل بحب، للي بنحبهم</footer>
 </main>
-
 <script>
-const CFG = {"shape": "bubble", "colors": ["#b3e5fc", "#81d4fa", "#e1f5fe", "#4fc3f7", "#fff9c4"], "ambient": ["☁️", "🍼", "🧸", "⭐", "🎈"], "orbs": ["#b3e5fc", "#fff9c4", "#81d4fa"], "mode": "up", "date": "2026-11-01T10:00:00", "letter": "يا يوسف، من أول لحظة شفناك فيها والدنيا اتغيرت. صوتك الصغير بقى أحلى مزيكا في البيت، ووشك بقى أول حاجة بنصحى عليها وآخر حاجة بننام عليها. ربنا يحفظك ويبارك فيك ويجعلك قرة عين لماما وبابا، وتكبر في حضننا بصحة وسعادة. أهلًا بيك في عيلتك اللي بتحبك من قبل ما تيجي.", "gameMsgs": [[1, "أول بوسة وصلت 💙"], [10, "عشر بوسات، يوسف بيضحك 😊"], [25, "خمسة وعشرين! ده حب كبير 🧸"], [50, "خمسين بوسة، احتفال رسمي 🎉"], [100, "مية بوسة، يوسف محبوب الدنيا كلها 👑"]]};
-// orbs
-CFG.orbs.forEach((c,i)=>{const o=document.createElement('div');o.className='orb';o.style.background=c;const s=190+i*90;o.style.width=o.style.height=s+'px';o.style.left=(i*36-6)+'%';o.style.top=(i*30+4)+'%';o.style.animationDelay=(i*2.2)+'s';document.body.appendChild(o);});
-// ambient floaters
-for(let i=0;i<24;i++){const f=document.createElement('div');f.className='floater';f.textContent=CFG.ambient[i%CFG.ambient.length];f.style.left=Math.random()*96+'%';f.style.fontSize=(15+Math.random()*30)+'px';f.style.animationDuration=(9+Math.random()*11)+'s';f.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(f);}
-// particles
-const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[];
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[],raf=null;
 function resize(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',resize);resize();
-function burst(n,x,y){for(let i=0;i<n;i++){parts.push({x:x??Math.random()*cv.width,y:y??-24,vx:(Math.random()-.5)*7,vy:1.8+Math.random()*4.6,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,s:6+Math.random()*9,c:CFG.colors[i%CFG.colors.length]});}}
-function drawP(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;
-  if(CFG.shape==='heart'){cx.font=p.s*2.1+'px serif';cx.textAlign='center';cx.fillText('❤',0,p.s);}
-  else if(CFG.shape==='petal'||CFG.shape==='bubble'){cx.beginPath();cx.ellipse(0,0,p.s,p.s*.58,0,0,Math.PI*2);cx.globalAlpha=CFG.shape==='bubble'?.55:1;cx.fill();}
-  else if(CFG.shape==='star'){cx.font=p.s*2.2+'px serif';cx.textAlign='center';cx.fillText('✦',0,p.s);}
-  else{cx.fillRect(-p.s/2,-p.s*.7,p.s,p.s*1.4);}
-  cx.restore();}
-function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+36);for(const p of parts){p.x+=p.vx+Math.sin(p.y/44)*1.15;p.y+=p.vy;if(CFG.shape==='confetti')p.vy+=.055;p.r+=p.vr;drawP(p);}requestAnimationFrame(tick);}tick();
-// tap burst anywhere (after gate)
-let gateOpen=false;
-addEventListener('pointerdown',e=>{if(gateOpen)burst(16,e.clientX,e.clientY);});
-// gate
-document.getElementById('gate').addEventListener('click',function(){this.classList.add('open');gateOpen=true;burst(120);setTimeout(()=>burst(80),420);setTimeout(()=>burst(80),900);});
-// progress bar
-addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('progress').style.width=p+'%';},{passive:true});
-// reveal + typewriter trigger
-let typed=false;
-function type(){if(typed)return;typed=true;const el=document.getElementById('typed');const txt=CFG.letter;let i=0;const t=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(t);},34);}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');if(e.target.querySelector('#typed'))type();}}),{threshold:.14});
+const COLORS=['#bfe6fb','#4db6e8','#ffe3b3','#ffd9e8'];
+function burst(n,x,y){n=Math.min(n,70-parts.length);for(let i=0;i<n;i++)parts.push({x:x??Math.random()*cv.width,y:y??-16,vx:(Math.random()-.5)*6,vy:2+Math.random()*4,r:Math.random()*3.14,vr:(Math.random()-.5)*.25,s:5+Math.random()*7,c:COLORS[i%COLORS.length]});if(!raf)tick();}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+24);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);cx.restore();}if(parts.length){raf=requestAnimationFrame(tick)}else{raf=null;cx.clearRect(0,0,cv.width,cv.height)}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.14});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// counter
-function targetDate(){const now=new Date();let t=new Date(CFG.date);
-  if(CFG.mode==='down-yearly'){t=new Date(now.getFullYear(),CFG.month-1,CFG.day,20,0,0);if(t<now)t=new Date(now.getFullYear()+1,CFG.month-1,CFG.day,20,0,0);}
-  return t.getTime();}
-function upd(){let diff=CFG.mode.startsWith('down')?Math.max(0,targetDate()-Date.now()):Math.max(0,Date.now()-new Date(CFG.date).getTime());
-  const d=Math.floor(diff/864e5);diff%=864e5;const h=Math.floor(diff/36e5);diff%=36e5;const m=Math.floor(diff/6e4);const s=Math.floor(diff%6e4/1e3);
-  const set=(id,v)=>{const el=document.getElementById(id);if(el.textContent!=v){el.textContent=v;el.animate([{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:320});}};
-  set('d',d);set('h',h);set('m',m);set('s',s);}
+document.querySelectorAll('.pol,.flip').forEach(el=>el.addEventListener('click',()=>el.classList.toggle(el.classList.contains('pol')?'flip':'on')));
+document.getElementById('gate').addEventListener('click',function(){this.classList.add('open');burst(55);setTimeout(()=>burst(40),420);});
+
+const BORN=Date.now()-864e5*37-36e5*5;
+function upd(){let x=Math.max(0,Date.now()-BORN);const d=Math.floor(x/864e5);x%=864e5;const h=Math.floor(x/36e5);x%=36e5;const m=Math.floor(x/6e4),s=Math.floor(x%6e4/1e3);document.getElementById('d').textContent=d;document.getElementById('h').textContent=h;document.getElementById('m').textContent=m;document.getElementById('s').textContent=s;}
 upd();setInterval(upd,1000);
-// flips + polaroids + envelopes
-document.querySelectorAll('.flip,.polaroid').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('flipped')));
-document.querySelectorAll('.env').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('open')));
-// heart game
-let count=0;const msgs=CFG.gameMsgs;
-document.getElementById('gameHeart').addEventListener('click',e=>{count++;document.getElementById('gameCount').textContent=count;burst(12,e.clientX,e.clientY);
-  let msg=msgs[0][1];for(const [n,t] of msgs)if(count>=n)msg=t;document.getElementById('gameMsg').textContent=msg;
-  if(count===50||count===100)burst(160);});
-// secret
-document.getElementById('secretBtn').addEventListener('click',e=>{burst(150,e.clientX,e.clientY);document.getElementById('secret').classList.add('show');setTimeout(()=>burst(110),450);setTimeout(()=>burst(110),950);});
+let feeds=0;const msgs={1:'أول رضعة.. بالهنا يا بطل 🍼',10:'10 رضعات! شبع ونام',25:'25! بيكبر قدام عينينا',50:'50 رضعة! بقى قوي 💪',100:'100! رسميًا بطل الرضاعة 🏆'};
+document.getElementById('bottleBtn').addEventListener('click',e=>{feeds++;document.getElementById('feedCount').textContent='رضّعته '+feeds+' مرة';if(msgs[feeds])document.getElementById('feedMsg').textContent=msgs[feeds];burst(12,e.clientX,e.clientY);});
+
 </script>
-</body>
-</html>
+</body></html>
