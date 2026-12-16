@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080510"><title>LAHZA — Secret Gift</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080510;color:#fff;font-family:Inter,system-ui,sans-serif}
+#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.v{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 20%,#08051055 65%,#05020bee 120%)}
+.top{position:fixed;top:0;left:0;right:0;padding:24px 22px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand{font-size:14px;font-weight:800;letter-spacing:.34em;text-shadow:0 0 20px #a855f7}.brand small{display:block;font-size:9px;color:#bba7d6;letter-spacing:.25em;margin-top:5px}
+.sound{pointer-events:auto;border:1px solid #ffffff30;background:#1b1029bb;color:white;border-radius:30px;padding:10px 14px;font-size:10px;letter-spacing:.12em}
+.content{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:20px 22px max(34px,env(safe-area-inset-bottom));pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:.34em;color:#d8b7ff;margin-bottom:13px}h1{font:400 clamp(42px,10vw,78px)/.98 Georgia,serif;margin:0 0 12px;letter-spacing:-.04em;text-shadow:0 5px 35px #a54cff66}h1 em{color:#d7b4ff}
+.sub{max-width:420px;color:#d2c5df;font-size:14px;line-height:1.7;margin:0 auto 20px}
+button{cursor:pointer}.action{pointer-events:auto;border:1px solid #e0c4ff88;border-radius:99px;padding:15px 26px;min-width:190px;color:white;background:linear-gradient(110deg,#6921c2,#a64cff 55%,#6921c2);box-shadow:0 0 28px #8b35ff77,inset 0 1px #ffffff66;font-weight:750;letter-spacing:.08em;font-size:12px}
+.action:active{transform:scale(.97)}.hint{font-size:10px;letter-spacing:.17em;color:#a99ab9;margin-top:13px}
+.footer{position:fixed;bottom:12px;left:0;right:0;text-align:center;color:#766985;font-size:9px;letter-spacing:.28em;pointer-events:none}
+.overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:22px;background:#05020cbb;backdrop-filter:blur(15px);opacity:0;visibility:hidden;transition:.65s}
+.overlay.show{opacity:1;visibility:visible}.card{width:min(470px,100%);padding:38px 26px;border:1px solid #bd8aff66;border-radius:26px;background:linear-gradient(145deg,#211331f5,#0d0818f7);box-shadow:0 20px 90px #8b35ff44;text-align:center;transform:translateY(20px) scale(.97);transition:.65s}
+.overlay.show .card{transform:none}.spark{font-size:30px;color:#e8c9ff;text-shadow:0 0 24px #c084fc}.card h2{font:400 clamp(34px,8vw,52px)/1.05 Georgia,serif;margin:16px 0 12px}.card h2 span{color:#d2a8ff;font-style:italic}.card p{font-size:14px;line-height:1.8;color:#d6c9e3;margin:0 0 22px}.tiny{margin-top:18px;color:#8e7d9f;font-size:9px;letter-spacing:.22em}
+@media(max-height:650px){.content{padding-bottom:18px}.sub{margin-bottom:12px}.footer{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<div id="stage"></div><div class="v"></div>
+<header class="top"><div class="brand">LAHZA<small>DIGITAL EXPERIENCES</small></div><button class="sound" id="sound">♫ SOUND OFF</button></header>
+<main class="content" id="intro"><div class="eyebrow">A LITTLE MAGIC, JUST FOR YOU</div><h1>A gift for<br><em>Malak.</em></h1><p class="sub">Something special is waiting inside. Make a wish, take a breath, and open your surprise.</p><button class="action" id="open">OPEN YOUR GIFT&nbsp; ✦</button><div class="hint">TAP THE GLOWING GIFT TO BEGIN</div></main>
+<div class="footer">MADE WITH MAGIC · LAHZA STUDIO</div>
+<div class="overlay" id="ending"><div class="card"><div class="spark">✧ ✦ ✧</div><div class="eyebrow">TODAY IS ALL ABOUT YOU</div><h2>Happy Birthday<br><span>Malak</span></h2><p>May your days be filled with beautiful surprises, warm memories, and a thousand reasons to smile. You deserve a little magic every day.</p><button class="action" id="again">EXPERIENCE AGAIN</button><div class="tiny">A PERSONALIZED EXPERIENCE BY LAHZA</div></div></div>
+<script type="module">
+import * as THREE from 'three';
+const root=document.querySelector('#stage'),mobile=innerWidth<700;
+let scene,camera,renderer,gift,lidPivot,glow,particles,clock,opened=false,sound=false,ctx;
+function material(color,metal=.3,rough=.28,em=0,ei=0){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough,emissive:em,emissiveIntensity:ei})}
+function init(){
+ try{
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x080510);scene.fog=new THREE.FogExp2(0x090511,.045);
+ camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(0,mobile?2.15:2.4,mobile?10.8:9.6);
+ renderer=new THREE.WebGLRenderer({antialias:!mobile, powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;root.appendChild(renderer.domElement);
+ clock=new THREE.Clock();scene.add(new THREE.AmbientLight(0x9b75c9,.5));
+ let key=new THREE.PointLight(0xb66aff,95,18,2);key.position.set(2.8,4.8,3.8);scene.add(key);let rim=new THREE.PointLight(0x5420d9,100,16,2);rim.position.set(-3,2,-2);scene.add(rim);
+ glow=new THREE.PointLight(0x8d35ff,0,12,2);glow.position.set(0,1.2,0);scene.add(glow);
+ let floor=new THREE.Mesh(new THREE.CircleGeometry(8,80),material(0x10091c,.4,.4));floor.rotation.x=-Math.PI/2;floor.position.y=-1.55;scene.add(floor);
+ let platform=new THREE.Mesh(new THREE.CylinderGeometry(2.25,2.4,.16,80),material(0x21102f,.75,.28));platform.position.y=-1.43;scene.add(platform);
+ let ring=new THREE.Mesh(new THREE.TorusGeometry(2.12,.018,10,120),new THREE.MeshBasicMaterial({color:0xa94dff}));ring.rotation.x=Math.PI/2;ring.position.y=-1.33;scene.add(ring);
+ gift=new THREE.Group();gift.position.y=-.35;scene.add(gift);
+ let purple=material(0x401078,.62,.24,0x2d0758,.5),ribbon=material(0xe2c4ff,.72,.2,0x8d36ff,.28);
+ let body=new THREE.Mesh(new THREE.BoxGeometry(2.05,1.45,1.65),purple);body.position.y=-.35;gift.add(body);
+ let front=new THREE.Mesh(new THREE.BoxGeometry(2.055,1.43,.02),material(0x57149b,.5,.28,0x50108b,.22));front.position.set(0,-.35,.835);gift.add(front);
+ let vr=new THREE.Mesh(new THREE.BoxGeometry(.28,1.47,1.68),ribbon);vr.position.y=-.35;gift.add(vr);
+ let hr=new THREE.Mesh(new THREE.BoxGeometry(2.08,.22,1.67),ribbon);hr.position.y=-.35;gift.add(hr);
+ lidPivot=new THREE.Group();lidPivot.position.set(0,.39,-.82);gift.add(lidPivot);
+ let lid=new THREE.Mesh(new THREE.BoxGeometry(2.2,.28,1.8),material(0x6818b4,.65,.2,0x7b27d8,.4));lid.position.set(0,.02,.82);lidPivot.add(lid);
+ let lr=new THREE.Mesh(new THREE.BoxGeometry(.29,.3,1.83),ribbon);lr.position.set(0,.02,.82);lidPivot.add(lr);
+ let bow=new THREE.Group();bow.position.set(0,.23,.82);lidPivot.add(bow);gift.userData.bow=bow;
+ let loopGeo=new THREE.TorusGeometry(.28,.075,14,40,Math.PI*1.72);
+ let l1=new THREE.Mesh(loopGeo,ribbon);l1.rotation.set(.2,.2,.65);l1.scale.set(1,.7,1);bow.add(l1);
+ let l2=new THREE.Mesh(loopGeo,ribbon);l2.rotation.set(.2,Math.PI,.65);l2.scale.set(1,.7,1);bow.add(l2);
+ bow.add(new THREE.Mesh(new THREE.SphereGeometry(.13,24,16),material(0xf0d8ff,.7,.18,0xc879ff,.8)));
+ for(let i=0;i<3;i++){let s=new THREE.Mesh(new THREE.OctahedronGeometry(.055),new THREE.MeshBasicMaterial({color:0xe8caff}));s.position.set(-.55+i*.55,-.34,.86);gift.add(s)}
+ const n=mobile?360:650,pos=new Float32Array(n*3);for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,r=2.8+Math.random()*5;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=Math.random()*7-2;pos[i*3+2]=Math.sin(a)*r-2}
+ let pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xc18aff,size:mobile?.025:.032,transparent:true,opacity:.65,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(particles);
+ const n2=220,sp=new Float32Array(n2*3);for(let i=0;i<n2;i++){sp[i*3]=(Math.random()-.5)*24;sp[i*3+1]=Math.random()*12-1;sp[i*3+2]=-5-Math.random()*12}let sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0x9b72c7,size:.025,transparent:true,opacity:.6})));
+ addEventListener('resize',resize);renderer.domElement.addEventListener('pointerdown',tap);animate();
+ }catch(e){console.error(e);root.innerHTML='<p style="color:white;padding:30px;text-align:center">3D could not start. Please use an updated browser with WebGL enabled.</p>'}
+}
+function tap(e){if(opened)return;let r=renderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),ray=new THREE.Raycaster();ray.setFromCamera(p,camera);if(ray.intersectObject(gift,true).length)openGift()}
+function tone(f=600,d=.15){if(!sound)return;try{ctx ||= new (AudioContext||webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.06,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch(e){}}
+function openGift(){if(opened)return;opened=true;tone(660,.25);document.querySelector('#intro').style.opacity=0;let start=performance.now(),dur=1900;function go(now){let t=Math.min(1,(now-start)/dur),e=1-Math.pow(1-t,3);lidPivot.rotation.x=-1.85*e;lidPivot.position.y=.39+.42*e;gift.rotation.y=.12*Math.sin(t*Math.PI);glow.intensity=105*e;camera.position.z=(mobile?10.8:9.6)-.8*e;camera.position.y=(mobile?2.15:2.4)+.2*e;camera.lookAt(0,-.1,0);if(t<1)requestAnimationFrame(go);else{burst();tone(880,.4);setTimeout(()=>document.querySelector('#ending').classList.add('show'),450)}}requestAnimationFrame(go)}
+function burst(){let a=particles.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i]=(Math.random()-.5)*3;a[i+1]=Math.random()*2-.3;a[i+2]=(Math.random()-.5)*2}particles.geometry.attributes.position.needsUpdate=true;particles.material.opacity=1}
+function reset(){opened=false;lidPivot.rotation.x=0;lidPivot.position.y=.39;gift.rotation.set(0,0,0);camera.position.set(0,mobile?2.15:2.4,mobile?10.8:9.6);camera.lookAt(0,0,0);glow.intensity=0;document.querySelector('#ending').classList.remove('show');document.querySelector('#intro').style.opacity=1}
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));renderer.setSize(innerWidth,innerHeight)}
+function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();if(!opened){gift.position.y=-.35+Math.sin(t*.9)*.07;gift.rotation.y=Math.sin(t*.32)*.12;gift.rotation.x=Math.sin(t*.5)*.025;gift.userData.bow.rotation.y=Math.sin(t*1.2)*.09;particles.rotation.y=t*.018}renderer.render(scene,camera)}
+document.querySelector('#open').onclick=openGift;document.querySelector('#again').onclick=reset;document.querySelector('#sound').onclick=()=>{sound=!sound;document.querySelector('#sound').textContent=sound?'♫ SOUND ON':'♫ SOUND OFF';tone(520,.1)};init();
+</script></body></html>
