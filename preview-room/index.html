@@ -32,13 +32,13 @@ section>.reveal{width:100%;display:flex;flex-direction:column;align-items:center
 .locktag{display:none;color:var(--gold);font-weight:800;margin-top:16px}
 .locked .locktag{display:block}
 /* envelope */
-#env{width:min(520px,88vw);aspect-ratio:1.55;background:linear-gradient(160deg,#fff3df,#f7dcbc);border-radius:18px;position:relative;cursor:pointer;box-shadow:0 30px 60px #000a;margin:10px auto;transition:transform .4s}
+#env{width:min(480px,88vw);aspect-ratio:1.55;background:linear-gradient(160deg,#fff3df,#f7dcbc);border-radius:18px;position:relative;cursor:pointer;box-shadow:0 30px 60px #000a;margin:70px auto 10px;transition:transform .4s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #env:hover{transform:scale(1.02) rotate(-.5deg)}
-#env .flap{position:absolute;inset:0;background:linear-gradient(160deg,#f9e3c2,#efcfa4);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .8s;border-radius:18px}
-#env.open .flap{transform:rotateX(180deg)}
-#env .letter{position:absolute;left:6%;right:6%;top:34%;bottom:6%;background:#fffdf7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:Amiri;font-size:clamp(26px,5vw,40px);color:#8a3a5c;transition:transform .9s .25s;padding:16px}
-#env.open .letter{transform:translateY(-46%)}
-#seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7dab,#c2185b);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 24px #0007;transition:.5s;z-index:2}
+#env .flap{position:absolute;inset:0;background:linear-gradient(160deg,#f9e3c2,#efcfa4);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top center;transition:transform .8s;z-index:3;pointer-events:none}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env .letter{position:absolute;left:6%;right:6%;top:30%;bottom:6%;background:#fffdf7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:Amiri;font-size:clamp(26px,5vw,40px);color:#8a3a5c;transition:transform .9s .25s;padding:16px;z-index:1;pointer-events:none;box-shadow:0 8px 24px #0002}
+#env.open .letter{transform:translateY(-58%);z-index:4}
+#seal{pointer-events:none;position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7dab,#c2185b);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 24px #0007;transition:.5s;z-index:2}
 #env.open #seal{transform:translate(-50%,-160%) scale(.4);opacity:0}
 .petal{position:absolute;font-size:26px;pointer-events:none;animation:fall 2.4s ease-in forwards;z-index:5}
 @keyframes fall{to{transform:translateY(46vh) rotate(300deg);opacity:0}}
@@ -110,7 +110,7 @@ footer{padding:34px;text-align:center;color:var(--mut);font-weight:700}
 <div class="pill">💜 LAHZA لحظة</div>
 <h1>مفاجأة لـ<span class="nm">ملاك</span></h1>
 <p class="sub">مش مجرد هدية.. دي لحظة متتنسيش 🎁<br>افتحي الظرف وابدأي الرحلة</p>
-<div id="env" role="button" aria-label="افتحي الظرف"><div class="letter">إلى <span class="nm">ملاك</span> 💌</div><div class="flap"></div><div id="seal">❤️</div></div>
+<div id="env" role="button" tabindex="0" aria-label="افتحي الظرف"><div class="letter">إلى <span class="nm">ملاك</span> 💌</div><div class="flap"></div><div id="seal">❤️</div></div>
 <button class="btn next" data-go="s1">ادخلي الغرفة ✨</button>
 </div></section>
 
@@ -225,9 +225,10 @@ function tone(f,d=.18){if(!on)return;AC=AC||new(window.AudioContext||webkitAudio
 function confetti(n=70){for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';c.textContent=['🎉','✨','💜','🌸'][i%4];c.style.left=Math.random()*100+'vw';c.style.fontSize=16+Math.random()*20+'px';c.style.animationDelay=(Math.random()*.6)+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
 /* envelope */
 let envOpen=false;
-env.onclick=e=>{if(envOpen)return;envOpen=true;env.classList.add('open');tone(523);setTimeout(()=>tone(784),180);
+function openEnv(){if(envOpen)return;envOpen=true;env.classList.add('open');tone(523);setTimeout(()=>tone(784),180);
 for(let i=0;i<22;i++){const p=document.createElement('div');p.className='petal';p.textContent=['🌸','🌺','💮'][i%3];p.style.left=(8+Math.random()*84)+'%';p.style.top='-4%';p.style.animationDelay=(Math.random()*.8)+'s';document.getElementById('s0').append(p);setTimeout(()=>p.remove(),3600)}
-unlock(1);showNext(document.getElementById('s0'));};
+unlock(1);showNext(document.getElementById('s0'));setTimeout(()=>document.querySelector('#s0 .next').scrollIntoView({behavior:'smooth',block:'center'}),1150);}
+env.addEventListener('pointerdown',openEnv);env.addEventListener('click',openEnv);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
 /* room */
 let lit=false;
 function lightRoom(){if(lit)return;lit=true;roombox.classList.add('dark');setTimeout(()=>roombox.classList.remove('dark'),60);tone(880);unlock(2);showNext(document.getElementById('s1'));}
