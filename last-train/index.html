@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LAHZA — آخر قطر في الليل</title>
+<meta name="description" content="حكاية تفاعلية من LAHZA: آخر قطر في الليل">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101329;--deep:#21183f;--violet:#6548a5;--blue:#567fd5;--lav:#b9a8f0;--gold:#d9bb83;--paper:#f8f5ff;--mood:#3b2a63;--mood2:#141a3d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--ink);font-family:Cairo,system-ui,sans-serif;color:var(--paper)}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,var(--mood) 0%,var(--mood2) 55%,#0a0d22 100%);transition:background 2.2s ease}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none;transform:scale(1.04);filter:blur(10px);transition:opacity 1.15s ease,transform 1.15s cubic-bezier(.22,.8,.24,1),filter 1.15s ease}
+.scene.on{opacity:1;pointer-events:auto;transform:scale(1);filter:blur(0)}
+.scene.leaving{opacity:0;transform:scale(.94);filter:blur(12px)}
+/* sky */
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d) ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:.95}}
+.moon{position:absolute;top:6%;inset-inline-start:7%;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fffbe9,#f3dfae 55%,#d9bb83);box-shadow:0 0 60px 18px rgba(243,223,174,.35),0 0 140px 60px rgba(217,187,131,.14);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fog{position:absolute;left:-20%;width:140%;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(185,168,240,.20),transparent);filter:blur(14px);animation:drift 26s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+/* station */
+.arch{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);width:min(880px,96vw);height:44vh;border:3px solid rgba(217,187,131,.34);border-bottom:none;border-radius:440px 440px 0 0;box-shadow:inset 0 0 90px rgba(101,72,165,.35),0 0 50px rgba(217,187,131,.10)}
+.arch:before{content:"";position:absolute;inset:16px;border:1.5px solid rgba(185,168,240,.22);border-bottom:none;border-radius:420px 420px 0 0}
+.clock{position:absolute;top:-46px;left:50%;transform:translateX(-50%);width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#fdf8ea 58%,#e8d5a8);border:6px solid #8a6d3b;box-shadow:0 0 34px rgba(217,187,131,.55)}
+.clock i{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;background:#2a2140;border-radius:4px}
+.clock .h{width:6px;height:24px;transform:translateX(-50%) rotate(305deg)}
+.clock .m{width:4px;height:34px;transform:translateX(-50%) rotate(55deg);animation:tick 60s linear infinite}
+@keyframes tick{to{transform:translateX(-50%) rotate(415deg)}}
+.clock b{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#8a6d3b;transform:translate(-50%,-50%)}
+.sign{position:absolute;top:3.2%;left:50%;transform:translateX(-50%);padding:.35rem 1.6rem;border:2px solid rgba(217,187,131,.65);border-radius:12px;background:rgba(16,19,41,.72);font-family:Amiri,serif;font-size:clamp(1rem,2.6vw,1.35rem);color:var(--gold);letter-spacing:.5px;box-shadow:0 0 26px rgba(217,187,131,.22);white-space:nowrap}
+.platform{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#2b2450,#171233 60%,#0d0a24)}
+.platform:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.75}
+.rails{position:absolute;bottom:5.5%;left:-5%;right:-5%;height:44px}
+.rails:before,.rails:after{content:"";position:absolute;left:0;right:0;height:5px;background:linear-gradient(90deg,#6d6f92,#cfd2ee,#6d6f92);border-radius:3px}
+.rails:before{top:4px}.rails:after{bottom:4px}
+.sleepers{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 54px,rgba(70,52,40,.95) 54px 68px)}
+.lamp{position:absolute;bottom:21%;width:8px;height:190px;background:linear-gradient(#3a3264,#241d47);border-radius:4px}
+.lamp:before{content:"";position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82 55%,rgba(240,205,130,0) 72%);box-shadow:0 0 46px 20px rgba(240,205,130,.38);animation:flick 4.5s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:1}48%{opacity:.82}52%{opacity:1}76%{opacity:.9}}
+/* train */
+#train{position:absolute;bottom:calc(5.5% + 26px);left:50%;width:min(760px,94vw);transform:translateX(115vw);transition:transform 3.4s cubic-bezier(.16,.84,.3,1);will-change:transform}
+#train.arrive{transform:translateX(-50%)}
+#train .body{position:relative;height:clamp(150px,26vh,215px);border-radius:70px 90px 26px 26px;background:linear-gradient(180deg,#5d439e,#3c2a70 55%,#2a1e54);border:2px solid rgba(217,187,131,.55);box-shadow:0 24px 50px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.25)}
+#train .stripe{position:absolute;left:0;right:0;top:56%;height:10px;background:linear-gradient(90deg,var(--gold),#f3dfae,var(--gold))}
+.win{position:absolute;top:17%;width:11%;height:34%;border-radius:16px 16px 8px 8px;background:radial-gradient(circle at 50% 30%,#fff3cf,#f2c877 75%);box-shadow:0 0 22px rgba(242,200,119,.65);overflow:hidden}
+.win:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:52%;height:62%;border-radius:50% 50% 0 0;background:rgba(58,42,96,.85)}
+.door{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:15%;height:80%;border-radius:60px 60px 10px 10px;background:linear-gradient(#241a4a,#171033);border:2px solid rgba(217,187,131,.8);overflow:hidden}
+.door i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#6b4fae,#46307e);transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.door i:first-child{right:0}.door i:last-child{left:0}
+.door.open i:first-child{transform:translateX(96%)}
+.door.open i:last-child{transform:translateX(-96%)}
+.door .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff8dd,#f6cf8a 70%);opacity:0;transition:opacity 1.4s}
+.door.open .glow{opacity:1}
+.beam{position:absolute;top:38%;right:-34%;width:36%;height:90px;background:linear-gradient(270deg,rgba(255,240,190,.32),transparent);clip-path:polygon(100% 32%,0 0,0 100%,100% 68%);filter:blur(4px)}
+.wheel{position:absolute;bottom:-26px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#454a75 30%,#1c1f3d 62%);border:5px solid #8d91b8}
+.steam{position:absolute;top:-56px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,rgba(248,245,255,.85),transparent 70%);filter:blur(6px);opacity:0}
+#train.arrive .steam{animation:puff 2.6s ease-out infinite}
+@keyframes puff{0%{opacity:0;transform:translate(0,10px) scale(.5)}25%{opacity:.9}100%{opacity:0;transform:translate(-70px,-90px) scale(1.9)}}
+/* text */
+.copy{position:absolute;top:11%;left:50%;transform:translateX(-50%);width:min(720px,92vw);text-align:center;z-index:5}
+.kicker{font-family:Amiri,serif;font-style:italic;color:var(--lav);font-size:clamp(1.05rem,3vw,1.4rem)}
+h1{font-family:Amiri,serif;font-weight:700;font-size:clamp(2.5rem,8.5vw,4.6rem);line-height:1.15;text-shadow:0 0 34px rgba(185,168,240,.55)}
+.to{margin-top:.2rem;font-size:clamp(1.1rem,3.4vw,1.5rem);color:var(--gold);font-weight:800}
+.to b{font-family:Amiri,serif;font-size:1.5em;text-shadow:0 0 24px rgba(217,187,131,.8)}
+.btn{margin-top:1.1rem;border:none;cursor:pointer;font-family:Cairo;font-weight:800;font-size:1.12rem;color:#241a45;padding:.85rem 2.6rem;border-radius:999px;background:linear-gradient(135deg,#f3dfae,var(--gold) 55%,#c39a52);box-shadow:0 10px 34px rgba(217,187,131,.45);position:relative;overflow:hidden;transition:transform .25s}
+.btn:active{transform:scale(.96)}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:44%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.hint{margin-top:.7rem;color:rgba(248,245,255,.75);font-size:.95rem}
+/* ticket */
+#ticket{position:absolute;left:50%;bottom:6%;transform:translate(-50%,180%);width:min(430px,92vw);z-index:6;background:linear-gradient(135deg,#fdf8ea,#f1e2bd);color:#3a2c14;border-radius:18px;padding:1rem 1.3rem;box-shadow:0 22px 50px rgba(0,0,0,.55);transition:transform 1s cubic-bezier(.2,1.25,.35,1);cursor:pointer;border:none;font-family:Cairo;text-align:right}
+#ticket.show{transform:translate(-50%,0)}
+#ticket .row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+#ticket h3{font-family:Amiri,serif;font-size:1.45rem}
+#ticket p{font-size:.95rem;color:#6b5526}
+#ticket .stub{border-inline-start:2px dashed #c9ab6d;padding-inline-start:1rem;text-align:center;font-weight:800;color:#8a6d3b}
+#stamp{position:absolute;left:16px;top:50%;transform:translateY(-50%) rotate(-18deg) scale(3);opacity:0;border:3px solid #b03a5b;color:#b03a5b;border-radius:50%;width:86px;height:86px;display:grid;place-items:center;font-size:1.7rem;transition:.45s cubic-bezier(.2,2.2,.4,1)}
+#ticket.stamped #stamp{opacity:1;transform:translateY(-50%) rotate(-18deg) scale(1)}
+/* chapter */
+.bench{position:absolute;bottom:23%;left:50%;transform:translateX(-50%);width:min(560px,88vw)}
+.bench .back,.bench .seat{height:20px;border-radius:10px;background:linear-gradient(#7a5230,#5b3b20);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.bench .back{margin-bottom:44px;position:relative}
+.bench .back:before,.bench .back:after{content:"";position:absolute;top:16px;width:14px;height:52px;background:#4a3018}
+.bench .back:before{right:36px}.bench .back:after{left:36px}
+.bench .legs{display:flex;justify-content:space-between;padding:0 30px}
+.bench .legs i{width:14px;height:74px;background:#33220f;border-radius:0 0 6px 6px}
+.tea{position:absolute;z-index:4;bottom:calc(23% + 88px);width:30px;height:40px;border-radius:6px 6px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(194,106,42,.9));border:2px solid rgba(255,240,210,.8);box-shadow:0 0 18px rgba(242,200,119,.5)}
+.tea:after{content:"";position:absolute;left:50%;top:-30px;width:8px;height:28px;border-radius:50%;background:rgba(248,245,255,.7);filter:blur(5px);animation:steamUp 2.4s ease-in-out infinite}
+@keyframes steamUp{0%,100%{transform:translate(-50%,0) scaleY(.7);opacity:.35}50%{transform:translate(-38%,-8px) scaleY(1.15);opacity:.9}}
+.case{position:absolute;bottom:21.5%;width:96px;height:70px;border-radius:14px;background:linear-gradient(160deg,#8a4b6d,#5e2f4b);border:3px solid rgba(217,187,131,.7);box-shadow:0 14px 28px rgba(0,0,0,.5)}
+.case:before{content:"";position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:44px;height:22px;border:5px solid #d9bb83;border-bottom:none;border-radius:20px 20px 0 0}
+.disc{position:absolute;z-index:7;border:none;cursor:pointer;background:none;font-size:2rem;color:var(--gold);text-shadow:0 0 22px rgba(217,187,131,.95);animation:bob 3.4s ease-in-out infinite;padding:14px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.msg{position:absolute;left:50%;bottom:9%;transform:translate(-50%,24px);width:min(560px,92vw);text-align:center;opacity:0;transition:.8s cubic-bezier(.2,1.2,.35,1);z-index:8;pointer-events:none}
+.msg.show{opacity:1;transform:translate(-50%,0)}
+.msg .card{display:inline-block;background:rgba(16,19,41,.78);border:1.5px solid rgba(217,187,131,.55);border-radius:18px;padding:.9rem 1.5rem;font-size:clamp(1.05rem,3.4vw,1.3rem);line-height:1.9;backdrop-filter:blur(6px);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.chap{position:absolute;top:11%;left:50%;transform:translateX(-50%);text-align:center;width:min(680px,92vw);z-index:5}
+.chap .num{font-family:Amiri,serif;color:var(--gold);letter-spacing:3px;font-size:1.05rem}
+.chap h2{font-family:Amiri,serif;font-size:clamp(2.1rem,7vw,3.6rem);text-shadow:0 0 30px rgba(185,168,240,.5)}
+.chap p{color:rgba(248,245,255,.88);font-size:clamp(1rem,3.2vw,1.2rem);line-height:1.9;margin-top:.3rem}
+.next{position:absolute;bottom:4.5%;inset-inline-end:5%;z-index:9}
+.brand{position:absolute;bottom:16px;inset-inline-start:20px;z-index:9;font-family:Amiri,serif;letter-spacing:4px;color:rgba(248,245,255,.65);font-size:.95rem}
+#flash{position:fixed;inset:0;background:radial-gradient(circle,#fff8dd,#f6cf8a 60%,transparent);opacity:0;pointer-events:none;transition:opacity .9s;z-index:20}
+@media (max-width:640px){.lamp{height:120px;bottom:24%}.arch{height:39vh;bottom:24%}.clock{width:60px;height:60px;top:-30px;border-width:4px}.copy{top:8.5%}.sign{top:2.6%;font-size:.92rem;padding:.25rem 1rem}.moon{width:50px;height:50px;top:4.5%}.bench{bottom:26%;width:82vw}.tea{bottom:calc(26% + 88px)}.case{bottom:24.5%;width:76px;height:58px;left:calc(50% + 118px)!important}.chap{top:9%}.msg{bottom:15%}.hint{text-shadow:0 2px 10px #000}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.2s!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- المشهد ١: المحطة -->
+  <section class="scene on" id="s1" aria-label="المحطة">
+    <div class="moon"></div>
+    <div class="arch"><span style="position:absolute;top:18.8%;left:14%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82);box-shadow:0 0 18px 6px rgba(240,205,130,.45);animation:flick 3.0s ease-in-out infinite"></span><span style="position:absolute;top:15.600000000000001%;left:23%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82);box-shadow:0 0 18px 6px rgba(240,205,130,.45);animation:flick 3.4s ease-in-out infinite"></span><span style="position:absolute;top:12.4%;left:32%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82);box-shadow:0 0 18px 6px rgba(240,205,130,.45);animation:flick 3.8s ease-in-out infinite"></span><span style="position:absolute;top:9.2%;left:41%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82);box-shadow:0 0 18px 6px rgba(240,205,130,.45);animation:flick 4.2s ease-in-out infinite"></span><span style="position:absolute;top:6.0%;left:50%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82);box-shadow:0 0 18px 6px rgba(240,205,130,.45);animation:flick 4.6s ease-in-out infinite"></span><span style="position:absolute;top:9.2%;left:59%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82);box-shadow:0 0 18px 6px rgba(240,205,130,.45);animation:flick 5.0s ease-in-out infinite"></span><span style="position:absolute;top:12.4%;left:68%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82);box-shadow:0 0 18px 6px rgba(240,205,130,.45);animation:flick 5.4s ease-in-out infinite"></span><span style="position:absolute;top:15.600000000000001%;left:77%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82);box-shadow:0 0 18px 6px rgba(240,205,130,.45);animation:flick 5.800000000000001s ease-in-out infinite"></span><span style="position:absolute;top:18.8%;left:86%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f0cd82);box-shadow:0 0 18px 6px rgba(240,205,130,.45);animation:flick 6.2s ease-in-out infinite"></span><div class="clock"><i class="h"></i><i class="m"></i><b></b></div></div>
+    <div class="sign">محطة الحكايات ✦ رصيف رقم واحد</div>
+    <div class="lamp" style="inset-inline-start:9%"></div>
+    <div class="lamp" style="inset-inline-end:9%"></div>
+    <div class="fog" style="bottom:16%"></div>
+    <div class="fog" style="bottom:6%;animation-delay:-9s"></div>
+    <div class="platform"></div>
+    <div class="rails"><div class="sleepers"></div></div>
+    <div id="train" aria-hidden="true">
+      <div class="steam" style="right:12%"></div>
+      <div class="steam" style="right:20%;animation-delay:.8s"></div>
+      <div class="steam" style="right:5%;animation-delay:1.6s"></div>
+      <div class="body">
+        <div style="position:absolute;top:-34px;right:9%;width:34px;height:40px;background:linear-gradient(#4a357e,#2a1e54);border:2px solid rgba(217,187,131,.6);border-radius:8px 8px 0 0"></div>
+        <div style="position:absolute;top:-44px;right:7.5%;width:58px;height:14px;border-radius:8px;background:#d9bb83"></div>
+        <div class="beam"></div>
+        <div class="win" style="right:6%"></div>
+        <div class="win" style="right:22%"></div>
+        <div class="door" id="door"><span class="glow"></span><i></i><i></i></div>
+        <div class="win" style="left:22%"></div>
+        <div class="win" style="left:6%"></div>
+        <div class="stripe"></div>
+      </div>
+      <div class="wheel" style="right:8%"></div>
+      <div class="wheel" style="right:38%"></div>
+      <div class="wheel" style="left:38%"></div>
+      <div class="wheel" style="left:8%"></div>
+    </div>
+    <div class="copy">
+      <div class="kicker">في محطةٍ ما… قبل ما الليل يخلص</div>
+      <h1>آخر قطر في الليل</h1>
+      <div class="to">إلى <b id="toName">سارة</b></div>
+      <button class="btn" id="startBtn">🚂 اركب القطر</button>
+      <div class="hint" id="startHint">دوسة واحدة… والقطر هييجي لحد عندك</div>
+    </div>
+    <button id="ticket" aria-label="اختم التذكرة">
+      <span id="stamp">♥</span>
+      <span class="row">
+        <span><h3>تذكرة واحدة… لقلبين</h3><p>من: أول نظرة ✦ إلى: آخر العمر</p><p id="ticketHint">دوس على التذكرة عشان تتختم</p></span>
+        <span class="stub">رصيف<br>٠١</span>
+      </span>
+    </button>
+  </section>
+
+  <!-- المشهد ٢: الفصل الأول -->
+  <section class="scene" id="s2" aria-label="الفصل الأول">
+    <div class="moon" style="inset-inline-start:auto;inset-inline-end:8%"></div>
+    <div class="sign">الفصل الأول ✦ البداية</div>
+    <div class="lamp" style="inset-inline-start:4%"></div>
+    <div class="lamp" style="inset-inline-end:4%"></div>
+    <div class="fog" style="bottom:14%"></div>
+    <div class="platform"></div>
+    <div class="chap">
+      <div class="num">٠١</div>
+      <h2>الكرسي اللي استنّانا</h2>
+      <p>…أول مرة قعدنا هنا، الشاي برد وإحنا بنتكلم.<br>ومحدش فينا خد باله.</p>
+    </div>
+    <div class="bench"><div class="back"></div><div class="seat"></div><div class="legs"><i></i><i></i></div></div>
+    <div class="tea" style="left:calc(50% - 120px)"></div>
+    <div class="tea" style="left:calc(50% + 86px);animation-delay:.6s"></div>
+    <div class="case" style="left:calc(50% + 190px)"></div>
+    <button class="disc" data-msg="الفانوس ده كان بينوّر وشك… وأنا عامل نفسي بتفرج على القطر." style="bottom:56%;inset-inline-start:10%" aria-label="اكتشاف الفانوس">✦</button>
+    <button class="disc" data-msg="لسه محتفظ بكعب التذكرة. مش عشان القطر… عشان اليوم ده." style="bottom:38%;inset-inline-end:22%;animation-delay:.7s" aria-label="اكتشاف التذكرة">☾</button>
+    <button class="disc" data-msg="شنطتك كانت تقيلة يومها. شلتها عنك… ومن ساعتها وأنا شايل همّك كله بمزاجي." style="bottom:31%;inset-inline-start:24%;animation-delay:1.3s" aria-label="اكتشاف الشنطة">♡</button>
+    <div class="msg" id="msg"><span class="card" id="msgText"></span></div>
+    <button class="btn next" id="nextBtn">المحطة الجاية ←</button>
+  </section>
+
+  <!-- المشهد ٣: نهاية العينة -->
+  <section class="scene" id="s3" aria-label="يتبع">
+    <div class="moon"></div>
+    <div class="fog" style="bottom:20%"></div>
+    <div class="platform"></div>
+    <div class="copy" style="top:26%">
+      <div class="kicker">…والقطر لسه مكمل</div>
+      <h1>دي أول محطة بس</h1>
+      <p class="hint" style="font-size:1.1rem;line-height:2">باقي المحطات: ضحكة في العربية التانية،<br>وشباك مفتوح على الفجر، ووصول ما بيخلصش.</p>
+      <button class="btn" id="againBtn">↺ اركب من الأول</button>
+    </div>
+  </section>
+  <div class="brand">LAHZA</div>
+</div>
+<div id="flash"></div>
+<script>
+const CONFIG={to:"سارة",from:"أحمد"};
+const q=new URLSearchParams(location.search);
+if(q.get("name"))CONFIG.to=q.get("name");
+document.getElementById("toName").textContent=CONFIG.to;
+const stage=document.getElementById("stage");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* stars */
+const N=reduced?0:(innerWidth<640?55:90);
+for(let i=0;i<N;i++){const s=document.createElement("span");s.className="star";const z=Math.random()*2.2+.8;
+s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*58}%;width:${z}px;height:${z}px;--d:${1.6+Math.random()*2.6}s;animation-delay:${-Math.random()*3}s`;
+document.querySelectorAll(".scene").forEach(sc=>sc.appendChild(s.cloneNode()));}
+/* parallax */
+let px=0,py=0,tx=0,ty=0;
+addEventListener("pointermove",e=>{tx=(e.clientX/innerWidth-.5)*14;ty=(e.clientY/innerHeight-.5)*8});
+(function loop(){px+=(tx-px)*.045;py+=(ty-py)*.045;
+document.querySelectorAll(".moon,.arch,.sign").forEach((el,i)=>{el.style.translate=`${px*(i+1)*.35}px ${py*(i+1)*.3}px`});
+requestAnimationFrame(loop)})();
+/* scenes + mood */
+const moods={s1:["#3b2a63","#141a3d"],s2:["#5a2f4d","#1d1436"],s3:["#274b6d","#101a38"]};
+function go(id){document.querySelectorAll(".scene.on").forEach(s=>{s.classList.add("leaving");s.classList.remove("on");
+setTimeout(()=>s.classList.remove("leaving"),1200)});
+const n=document.getElementById(id);n.classList.add("on");
+stage.style.setProperty("--mood",moods[id][0]);stage.style.setProperty("--mood2",moods[id][1]);}
+/* flow */
+const train=document.getElementById("train"),ticket=document.getElementById("ticket"),door=document.getElementById("door");
+document.getElementById("startBtn").addEventListener("click",e=>{
+e.currentTarget.style.display="none";document.getElementById("startHint").textContent="القطر داخل المحطة…";
+train.classList.add("arrive");
+setTimeout(()=>{ticket.classList.add("show");document.getElementById("startHint").textContent="وصل. التذكرة في إيدك دلوقتي."},reduced?300:3400);});
+ticket.addEventListener("click",()=>{if(ticket.classList.contains("stamped"))return;
+ticket.classList.add("stamped");document.getElementById("ticketHint").textContent="اتختمت ♥ الباب بيفتح…";
+setTimeout(()=>door.classList.add("open"),650);
+setTimeout(()=>{const f=document.getElementById("flash");f.style.opacity=.92;
+setTimeout(()=>{go("s2");f.style.opacity=0},620)},reduced?900:2100);});
+/* discoveries */
+const msg=document.getElementById("msg"),msgText=document.getElementById("msgText");let msgT;
+document.querySelectorAll(".disc").forEach(d=>d.addEventListener("click",()=>{
+msgText.textContent=d.dataset.msg;msg.classList.add("show");
+d.animate([{transform:"scale(1)"},{transform:"scale(1.7) rotate(24deg)"},{transform:"scale(1)"}],{duration:650,easing:"cubic-bezier(.2,2,.4,1)"});
+clearTimeout(msgT);msgT=setTimeout(()=>msg.classList.remove("show"),5200);}));
+document.getElementById("nextBtn").addEventListener("click",()=>go("s3"));
+document.getElementById("againBtn").addEventListener("click",()=>location.reload());
+</script>
+</body>
+</html>
