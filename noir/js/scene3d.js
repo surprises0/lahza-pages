@@ -80,7 +80,7 @@ export function initScene(canvas, { onSpray } = {}) {
   shadow.rotation.x = -Math.PI/2; shadow.position.y = -1.34; scene.add(shadow);
   const pedestal = new THREE.Mesh(
     new THREE.RingGeometry(1.28, 1.36, 72),
-    new THREE.MeshBasicMaterial({ color: 0xC6A15B, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: 0xC6A15B, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false, fog: false })
   );
   pedestal.rotation.x = -Math.PI/2; pedestal.position.y = -1.33; scene.add(pedestal);
   const pedestalGlow = new THREE.Mesh(
@@ -95,18 +95,18 @@ export function initScene(canvas, { onSpray } = {}) {
     clearcoatRoughness: 0.3, envMapIntensity: 1.6
   });
   const atomizer = new THREE.Group();
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 0.22, 24), goldMat);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, 0.18, 24), goldMat);
   stem.position.y = 0.08;
-  const pressHead = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.11, 32), goldMat);
-  pressHead.position.y = 0.24;
-  const nozzleTip = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.2, 16), goldMat);
+  const pressHead = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.12, 0.075, 32), goldMat);
+  pressHead.position.y = 0.2;
+  const nozzleTip = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.038, 0.14, 16), goldMat);
   nozzleTip.rotation.z = Math.PI/2 - 0.5;           // angled up-forward in local space
-  nozzleTip.position.set(0.16, 0.27, 0.1);
+  nozzleTip.position.set(-0.11, 0.23, -0.07);
   const nozzleHole = new THREE.Mesh(
     new THREE.CircleGeometry(0.028, 16),
     new THREE.MeshBasicMaterial({ color: 0x1a1206 })
   );
-  nozzleHole.position.set(0.245, 0.315, 0.1);
+  nozzleHole.position.set(-0.175, 0.265, -0.07);
   nozzleHole.rotation.y = Math.PI/2 - 0.5;
   atomizer.add(stem, pressHead, nozzleTip, nozzleHole);
   const ATOMIZER_Y = 2.42; // just above the sphere cap (bottle local height = 2.35)
@@ -149,7 +149,7 @@ export function initScene(canvas, { onSpray } = {}) {
           }
         } catch (e) { out = m; out.envMapIntensity = 1.3; }
         if (!out.userData.orig) {
-          out.color.lerp(new THREE.Color(0x1a140d), 0.66);
+          out.color.lerp(new THREE.Color(0x120b05), 0.82);
           out.userData.orig = out.color.clone();
           tintMats.push(out);
         }
@@ -158,6 +158,25 @@ export function initScene(canvas, { onSpray } = {}) {
       o.material = Array.isArray(o.material) ? converted : converted[0];
     });
     group.add(model); bottleReady = true;
+    // engraved gold label on the glass front + neck ring
+    const lc = document.createElement('canvas'); lc.width = 512; lc.height = 320;
+    const lx = lc.getContext('2d');
+    lx.strokeStyle = 'rgba(198,161,91,.9)'; lx.lineWidth = 3; lx.strokeRect(26,26,460,268);
+    lx.fillStyle = '#E7D7B5'; lx.textAlign = 'center';
+    lx.font = '600 92px Georgia, serif'; lx.fillText('N O I R', 256, 150);
+    lx.fillStyle = '#C6A15B'; lx.font = '26px Georgia, serif';
+    lx.fillText('THE ART OF FRAGRANCE', 256, 212);
+    lx.font = 'italic 30px Georgia, serif'; lx.fillStyle = '#A8A39A';
+    lx.fillText('eau de parfum', 256, 258);
+    const label = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.92, 0.575),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(lc), transparent: true, opacity: 0.98, side: THREE.DoubleSide, depthWrite: false, fog: false })
+    );
+    label.position.set(0, 0.95, -0.86); label.rotation.y = Math.PI; label.renderOrder = 5; label.frustumCulled = false;
+    group.add(label);
+    const neckRing = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 16, 48), goldMat);
+    neckRing.rotation.x = Math.PI/2; neckRing.position.y = 1.86;
+    group.add(neckRing);
   }, undefined, err => console.warn('Bottle model failed, CSS fallback remains in cards', err));
 
   /* ---- spray mist: two layers (fine haze + bright droplets) ---- */
@@ -211,7 +230,7 @@ export function initScene(canvas, { onSpray } = {}) {
     // nozzle world position from the actual atomizer tip, direction follows bottle rotation
     const nozzle = new THREE.Vector3();
     nozzleHole.getWorldPosition(nozzle);
-    const dir = new THREE.Vector3(0.78, 0.5, 0.55).applyQuaternion(group.quaternion).normalize();
+    const dir = new THREE.Vector3(-0.62, 0.42, -0.8).applyQuaternion(group.quaternion).normalize();
     const side = new THREE.Vector3(1, 0, 0).applyQuaternion(group.quaternion);
     const up = new THREE.Vector3().crossVectors(dir, side).normalize();
     emit(haze, nozzle, dir, side, up, 2.0, 2.8, 1.15, 1.9);
@@ -273,7 +292,7 @@ export function initScene(canvas, { onSpray } = {}) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     group.position.x = w > 900 ? 2.05 : 0;
-    baseZoom = w < 640 ? 10.4 : 7.4;
+    baseZoom = w < 640 ? 9.7 : 7.0;
     if (scrollProg < 0.02 && !userZoomed && performance.now() - loadT > 9000) targetZoom = baseZoom;
     [shadow, pedestal, pedestalGlow].forEach(m => m.position.x = group.position.x);
     spot.target.position.set(group.position.x, 0.4, 0);
@@ -329,7 +348,7 @@ export function initScene(canvas, { onSpray } = {}) {
     group.rotation.y = rotY + sceneRot;
     group.rotation.x = rotX;
     const floatY = reduced ? 0 : Math.sin(t * 0.9) * 0.055;
-    const baseY = innerWidth < 640 ? -2.02 : -1.28;
+    const baseY = innerWidth < 640 ? -1.78 : -1.28;
     group.position.y = baseY + floatY - press * 0.02;
     shadow.position.y = baseY - 0.06; pedestal.position.y = baseY - 0.05; pedestalGlow.position.y = baseY - 0.07;
     atomizer.position.y = ATOMIZER_Y - press * 0.1;      // visible press travel
@@ -345,8 +364,8 @@ export function initScene(canvas, { onSpray } = {}) {
     camera.lookAt(group.position.x * 0.55, 0.15, 0);
     if (dustFar) dustFar.rotation.y = t * 0.011;
     if (dustNear) { dustNear.rotation.y = -t * 0.017; dustNear.position.y = Math.sin(t * 0.35) * 0.12; }
-    stepMist(haze, dt, pressAge, 0.22, 0.26);
-    stepMist(drops, dt, pressAge, 0.65, 0.025);
+    stepMist(haze, dt, pressAge, 0.36, 0.3);
+    stepMist(drops, dt, pressAge, 0.85, 0.03);
     sprayGlow.intensity = pressAge < 1 ? 30 * Math.max(0, 1 - pressAge / 0.95) : 0;
     renderer.render(scene, camera);
   }

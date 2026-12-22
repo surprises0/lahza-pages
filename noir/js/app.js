@@ -253,9 +253,9 @@ $('#reviewGrid').innerHTML = REVIEWS.map(r => `
   <article class="review-card reveal"><div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
   <p>${r.text}</p><footer>${r.by}</footer></article>`).join('');
 $('#instaGrid').innerHTML = PRODUCTS.map(p =>
-  `<div class="insta-tile reveal" style="background:${p.bg}"><span>${p.name}</span></div>`).join('') +
-  `<div class="insta-tile reveal" style="background:radial-gradient(ellipse at 50% 35%,#2b2113,#080808 75%)"><span>NOIR</span></div>
-   <div class="insta-tile reveal" style="background:radial-gradient(ellipse at 50% 35%,#1d1d1d,#080808 75%)"><span>TRACE</span></div>`;
+  `<button class="insta-tile reveal" data-view="${p.id}" style="background:${p.bg}" aria-label="View ${p.name}">${bottleHTML(p)}<span>${p.name}</span><small>${p.family}</small></button>`).join('') +
+  `<button class="insta-tile reveal" data-view="noir-black" style="background:radial-gradient(ellipse at 50% 35%,#2b2113,#080808 75%)">${bottleHTML(PRODUCTS[0])}<span>NOIR</span><small>The house signature</small></button>
+   <button class="insta-tile reveal" data-view="pure-musk" style="background:radial-gradient(ellipse at 50% 35%,#1d1d1d,#080808 75%)">${bottleHTML(PRODUCTS[5])}<span>TRACE</span><small>Leave a trace</small></button>`;
 
 const FILTERS = [
   ['all', 'All', 'الكل'], ['woody', 'Woody', 'خشبي'], ['oud', 'Oud', 'عود'],
