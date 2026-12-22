@@ -21,6 +21,8 @@
 <!-- ===== INTRO ===== -->
 <div id="intro" aria-hidden="true">
   <canvas id="introCanvas"></canvas>
+  <div class="intro-sweep" aria-hidden="true"></div>
+  <div class="intro-floor" aria-hidden="true"></div>
   <div class="intro-line"></div>
   <p class="intro-tag">THE ART OF FRAGRANCE</p>
   <button id="introSkip" class="ghost-btn">Skip intro</button>
@@ -76,6 +78,7 @@
     <div class="story-caption" id="storyCaption" aria-live="polite"></div>
     <div class="hero-controls">
       <button class="chip-btn" id="sprayBtn">✦ <span data-i18n="spray">Press to spray</span></button>
+      <button class="chip-btn" id="resetViewBtn">⟲ <span data-i18n="reset_view">Reset view</span></button>
       <button class="chip-btn" id="soundBtn" aria-pressed="false">♪ <span data-i18n="sound_off">Sound off</span></button>
       <span class="hint" data-i18n="hint">Drag to rotate · Tap bottle to spray</span>
     </div>
@@ -90,12 +93,13 @@
 </section>
 
 <!-- ===== NOTES ===== -->
-<section id="notes" class="section">
+<section id="notes" data-tone="#0b0906" class="section">
   <p class="eyebrow center">THE ART OF COMPOSITION</p>
   <h2 class="section-title" data-i18n="notes_title">Every fragrance tells a story</h2>
   <p class="section-sub" data-i18n="notes_sub">Through carefully selected notes. Tap an ingredient to meet it.</p>
-  <div class="notes-stage">
-    <img class="notes-bg" src="assets/ingredients.webp" alt="Cinematic arrangement of oud, rose, amber and musk ingredients" loading="lazy">
+  <div class="notes-filter" id="notesFilter" role="radiogroup" aria-label="Fragrance layer"></div>
+  <div class="notes-stage" id="notesStage">
+    <img class="notes-bg" data-parallax="0.06" src="assets/ingredients.webp" alt="Cinematic arrangement of oud, rose, amber and musk ingredients" loading="lazy">
     <div class="notes-orbs" id="notesOrbs"></div>
   </div>
   <div class="note-detail" id="noteDetail" aria-live="polite">
@@ -105,10 +109,12 @@
 </section>
 
 <!-- ===== COLLECTION ===== -->
-<section id="collection" class="section">
+<section id="collection" data-tone="#090909" class="section">
   <p class="eyebrow center">THE COLLECTION</p>
   <h2 class="section-title" data-i18n="collection_title">Six signatures</h2>
   <p class="section-sub" data-i18n="collection_sub">Sample demo catalogue — prices in EGP.</p>
+  <div class="filter-chips" id="filterChips" role="radiogroup" aria-label="Filter by family"></div>
+  <p class="filter-count" id="filterCount" aria-live="polite"></p>
   <div class="product-grid" id="productGrid"></div>
 </section>
 
@@ -152,16 +158,16 @@
 </section>
 
 <!-- ===== PACKAGING ===== -->
-<section id="packaging" class="section">
+<section id="packaging" data-tone="#0c0a07" class="section">
   <p class="eyebrow center">LUXURY PACKAGING</p>
   <h2 class="section-title" data-i18n="pack_title">The box is part of the ritual</h2>
   <p class="section-sub" data-i18n="pack_sub">Drag to rotate. Choose your presentation.</p>
-  <div class="pack-stage" id="packStage">
+  <div class="pack-stage" id="packStage"><div class="pack-shadow" aria-hidden="true"></div>
     <div class="box3d" id="packBox">
-      <div class="face front"><span class="box-logo">NOIR</span><span class="box-sub">THE ART OF FRAGRANCE</span></div>
+      <div class="face front"><i class="box-frame"></i><i class="box-ribbon-v"></i><i class="box-ribbon-h"></i><span class="box-logo">NOIR</span><span class="box-sub">THE ART OF FRAGRANCE</span></div>
       <div class="face back"><span class="box-logo">NOIR</span></div>
-      <div class="face right"></div><div class="face left"></div>
-      <div class="face top"></div><div class="face bottom"></div>
+      <div class="face right"><i class="box-ribbon-v"></i></div><div class="face left"><i class="box-ribbon-v"></i></div>
+      <div class="face top"><i class="box-ribbon-v"></i><i class="box-ribbon-h"></i></div><div class="face bottom"></div>
     </div>
   </div>
   <div class="pack-options" id="packOptions" role="radiogroup" aria-label="Packaging concept"></div>
@@ -169,14 +175,16 @@
 </section>
 
 <!-- ===== UNBOXING ===== -->
-<section id="unboxing" class="section">
+<section id="unboxing" data-tone="#080808" class="section">
   <p class="eyebrow center">THE UNBOXING</p>
   <h2 class="section-title" data-i18n="unbox_title">Open your signature</h2>
   <div class="unbox-stage" id="unboxStage">
     <div class="unbox-glow"></div>
+    <div class="unbox-inner-glow" aria-hidden="true"></div>
     <div class="css-bottle unbox-bottle" id="unboxBottle"><i class="cap"></i><i class="neck"></i><i class="body"><b>NOIR</b></i></div>
     <div class="unbox-tray"></div>
     <div class="unbox-base"><span class="box-logo">NOIR</span></div>
+    <div class="unbox-ribbon" id="unboxRibbon" aria-hidden="true"><i></i></div>
     <div class="unbox-lid" id="unboxLid"><span class="box-logo">NOIR</span></div>
     <div class="unbox-particles" id="unboxParticles" aria-hidden="true"></div>
   </div>
@@ -189,14 +197,14 @@
 </section>
 
 <!-- ===== FINDER ===== -->
-<section id="finder" class="section">
+<section id="finder" data-tone="#0a0908" class="section">
   <p class="eyebrow center">FRAGRANCE FINDER</p>
   <h2 class="section-title" data-i18n="finder_title">Find your signature scent</h2>
   <div class="finder-card" id="finderCard"></div>
 </section>
 
 <!-- ===== ABOUT / BEST / NEW / REVIEWS ===== -->
-<section id="story" class="section about">
+<section id="story" data-tone="#0d0b08" class="section about">
   <p class="eyebrow center">ABOUT NOIR</p>
   <h2 class="section-title">WE BELIEVE FRAGRANCE<br><em>IS AN ART.</em></h2>
   <p class="about-text" data-i18n="about_text">NOIR is born from darkness and gold — a house that treats perfume as identity, not accessory. Leave a trace. Not a noise.</p>
@@ -219,7 +227,7 @@
   <div class="product-grid compact" id="newGrid"></div>
 </section>
 
-<section id="reviews" class="section">
+<section id="reviews" data-tone="#090909" class="section">
   <p class="eyebrow center">VOICES</p>
   <h2 class="section-title" data-i18n="reviews_title">Worn &amp; remembered</h2>
   <p class="section-sub" data-i18n="reviews_note">Sample reviews for demonstration.</p>
@@ -232,7 +240,7 @@
   <div class="insta-grid" id="instaGrid"></div>
 </section>
 
-<section id="newsletter" class="section newsletter">
+<section id="newsletter" data-tone="#0b0906" class="section newsletter">
   <h2 class="section-title" data-i18n="news_title">Join the inner circle</h2>
   <p class="section-sub" data-i18n="news_sub">Private releases and limited editions. Demo form — nothing is sent.</p>
   <form id="newsletterForm" novalidate>
@@ -321,6 +329,7 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="flyDot" aria-hidden="true"></div>
+<div id="cursorGlow" aria-hidden="true"></div>
 
 <script type="module" src="js/app.js"></script>
 </body>
