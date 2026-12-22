@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOIR — The Art of Fragrance | Your Scent. Your Identity.</title>
+<meta name="description" content="NOIR — immersive luxury perfume experience. Interactive 3D fragrance, click-to-spray atomizer, luxury packaging and unboxing. Demo store.">
+<meta name="theme-color" content="#080808">
+<meta property="og:title" content="NOIR — The Art of Fragrance">
+<meta property="og:description" content="Your Scent. Your Identity. Leave a trace. Not a noise.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' fill='%23C6A15B' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&family=Alexandria:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<div id="intro" aria-hidden="true">
+  <canvas id="introCanvas"></canvas>
+  <div class="intro-line"></div>
+  <p class="intro-tag">THE ART OF FRAGRANCE</p>
+  <button id="introSkip" class="ghost-btn">Skip intro</button>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="siteHeader">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <nav class="main-nav" id="mainNav" aria-label="Main">
+    <a href="#hero" data-i18n="nav_home">Home</a>
+    <a href="#collection" data-i18n="nav_collection">Collection</a>
+    <a href="#story" data-i18n="nav_story">Our Story</a>
+    <a href="#finder" data-i18n="nav_finder">Fragrance Finder</a>
+    <a href="#footer" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <a class="logo" href="#hero" aria-label="NOIR home">NOIR</a>
+  <div class="header-actions">
+    <button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button>
+    <button class="icon-btn lang-btn" id="langBtn" aria-label="Switch language">عربي</button>
+    <button class="icon-btn bag-btn" id="bagBtn" aria-label="Open shopping bag">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+      <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+</header>
+
+<!-- search overlay -->
+<div id="searchOverlay" class="overlay" hidden>
+  <div class="overlay-card">
+    <button class="close-x" data-close="searchOverlay" aria-label="Close search">×</button>
+    <h3 data-i18n="search_title">Search the collection</h3>
+    <input id="searchInput" type="search" placeholder="Oud, rose, musk…" autocomplete="off">
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</div>
+
+<main>
+<!-- ===== HERO + SCROLL STORY (sticky 3D) ===== -->
+<section id="hero" class="hero-wrap">
+  <div class="hero-sticky">
+    <canvas id="gl" aria-label="Interactive 3D NOIR perfume bottle. Drag to rotate, tap the bottle to spray."></canvas>
+    <div class="hero-vignette"></div>
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow">NOIR — THE ART OF FRAGRANCE</p>
+      <h1>YOUR SCENT.<br><em>YOUR IDENTITY.</em></h1>
+      <p class="hero-sub" data-i18n="hero_sub">Discover the fragrance that defines you.</p>
+      <div class="hero-ctas">
+        <a class="btn gold" href="#collection" data-i18n="cta_discover">DISCOVER NOIR</a>
+        <a class="btn outline" href="#finder" data-i18n="cta_explore">EXPLORE COLLECTION</a>
+      </div>
+    </div>
+    <div class="story-caption" id="storyCaption" aria-live="polite"></div>
+    <div class="hero-controls">
+      <button class="chip-btn" id="sprayBtn">✦ <span data-i18n="spray">Press to spray</span></button>
+      <button class="chip-btn" id="soundBtn" aria-pressed="false">♪ <span data-i18n="sound_off">Sound off</span></button>
+      <span class="hint" data-i18n="hint">Drag to rotate · Tap bottle to spray</span>
+    </div>
+    <div class="scroll-hint" id="scrollHint"><span>SCROLL</span><i></i></div>
+    <p class="demo-badge" data-i18n="demo_badge">Demo experience — sample products &amp; prices</p>
+  </div>
+  <div class="story-steps" aria-hidden="true">
+    <div class="step" data-scene="1"></div><div class="step" data-scene="2"></div>
+    <div class="step" data-scene="3"></div><div class="step" data-scene="4"></div>
+    <div class="step" data-scene="5"></div>
+  </div>
+</section>
+
+<!-- ===== NOTES ===== -->
+<section id="notes" class="section">
+  <p class="eyebrow center">THE ART OF COMPOSITION</p>
+  <h2 class="section-title" data-i18n="notes_title">Every fragrance tells a story</h2>
+  <p class="section-sub" data-i18n="notes_sub">Through carefully selected notes. Tap an ingredient to meet it.</p>
+  <div class="notes-stage">
+    <img class="notes-bg" src="assets/ingredients.webp" alt="Cinematic arrangement of oud, rose, amber and musk ingredients" loading="lazy">
+    <div class="notes-orbs" id="notesOrbs"></div>
+  </div>
+  <div class="note-detail" id="noteDetail" aria-live="polite">
+    <h3 id="noteName">Oud</h3><p id="noteLayer" class="note-layer">BASE NOTE</p><p id="noteDesc"></p>
+  </div>
+  <div class="notes-layers" id="notesLayers"></div>
+</section>
+
+<!-- ===== COLLECTION ===== -->
+<section id="collection" class="section">
+  <p class="eyebrow center">THE COLLECTION</p>
+  <h2 class="section-title" data-i18n="collection_title">Six signatures</h2>
+  <p class="section-sub" data-i18n="collection_sub">Sample demo catalogue — prices in EGP.</p>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- ===== PRODUCT DETAIL ===== -->
+<section id="productDetail" class="section detail" hidden>
+  <button class="ghost-btn" id="detailBack">← <span data-i18n="back">Back to collection</span></button>
+  <div class="detail-grid">
+    <div class="detail-visual" id="detailVisual">
+      <div class="css-bottle big" id="detailBottle"><i class="cap"></i><i class="neck"></i><i class="body"><b id="detailBottleName">NOIR</b></i></div>
+      <button class="chip-btn" id="detailSpray">✦ <span data-i18n="spray">Press to spray</span></button>
+      <div class="mist" id="detailMist" aria-hidden="true"></div>
+    </div>
+    <div class="detail-info">
+      <p class="eyebrow" id="detailFamily"></p>
+      <h2 id="detailName"></h2>
+      <p class="detail-price" id="detailPrice"></p>
+      <p id="detailDesc"></p>
+      <dl class="detail-specs">
+        <div><dt data-i18n="top_notes">Top notes</dt><dd id="detailTop"></dd></div>
+        <div><dt data-i18n="heart_notes">Heart notes</dt><dd id="detailHeart"></dd></div>
+        <div><dt data-i18n="base_notes">Base notes</dt><dd id="detailBase"></dd></div>
+        <div><dt data-i18n="longevity">Longevity</dt><dd id="detailLongevity"></dd></div>
+        <div><dt data-i18n="intensity">Intensity</dt><dd id="detailIntensity"></dd></div>
+        <div><dt data-i18n="occasion">Occasion</dt><dd id="detailOccasion"></dd></div>
+        <div><dt data-i18n="availability">Availability</dt><dd id="detailStock"></dd></div>
+      </dl>
+      <p class="field-label" data-i18n="size">Bottle size</p>
+      <div class="size-row" id="sizeRow" role="radiogroup" aria-label="Bottle size"></div>
+      <p class="field-label" data-i18n="quantity">Quantity</p>
+      <div class="qty-row">
+        <button class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+        <span id="qtyVal">1</span>
+        <button class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
+      </div>
+      <div class="detail-ctas">
+        <button class="btn gold" id="addToCartBtn" data-i18n="add_cart">ADD TO BAG</button>
+        <button class="btn outline" id="buyNowBtn" data-i18n="buy_now">BUY NOW</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PACKAGING ===== -->
+<section id="packaging" class="section">
+  <p class="eyebrow center">LUXURY PACKAGING</p>
+  <h2 class="section-title" data-i18n="pack_title">The box is part of the ritual</h2>
+  <p class="section-sub" data-i18n="pack_sub">Drag to rotate. Choose your presentation.</p>
+  <div class="pack-stage" id="packStage">
+    <div class="box3d" id="packBox">
+      <div class="face front"><span class="box-logo">NOIR</span><span class="box-sub">THE ART OF FRAGRANCE</span></div>
+      <div class="face back"><span class="box-logo">NOIR</span></div>
+      <div class="face right"></div><div class="face left"></div>
+      <div class="face top"></div><div class="face bottom"></div>
+    </div>
+  </div>
+  <div class="pack-options" id="packOptions" role="radiogroup" aria-label="Packaging concept"></div>
+  <p class="pack-desc" id="packDesc"></p>
+</section>
+
+<!-- ===== UNBOXING ===== -->
+<section id="unboxing" class="section">
+  <p class="eyebrow center">THE UNBOXING</p>
+  <h2 class="section-title" data-i18n="unbox_title">Open your signature</h2>
+  <div class="unbox-stage" id="unboxStage">
+    <div class="unbox-glow"></div>
+    <div class="css-bottle unbox-bottle" id="unboxBottle"><i class="cap"></i><i class="neck"></i><i class="body"><b>NOIR</b></i></div>
+    <div class="unbox-tray"></div>
+    <div class="unbox-base"><span class="box-logo">NOIR</span></div>
+    <div class="unbox-lid" id="unboxLid"><span class="box-logo">NOIR</span></div>
+    <div class="unbox-particles" id="unboxParticles" aria-hidden="true"></div>
+  </div>
+  <p class="unbox-text" id="unboxText" data-i18n="unbox_hint">A closed NOIR box, waiting.</p>
+  <div class="unbox-controls">
+    <button class="btn gold" id="unboxOpen" data-i18n="unbox_open">OPEN THE BOX</button>
+    <button class="btn outline" id="unboxClose" data-i18n="unbox_close">CLOSE</button>
+    <button class="btn outline" id="unboxRestart" data-i18n="unbox_restart">RESTART</button>
+  </div>
+</section>
+
+<!-- ===== FINDER ===== -->
+<section id="finder" class="section">
+  <p class="eyebrow center">FRAGRANCE FINDER</p>
+  <h2 class="section-title" data-i18n="finder_title">Find your signature scent</h2>
+  <div class="finder-card" id="finderCard"></div>
+</section>
+
+<!-- ===== ABOUT / BEST / NEW / REVIEWS ===== -->
+<section id="story" class="section about">
+  <p class="eyebrow center">ABOUT NOIR</p>
+  <h2 class="section-title">WE BELIEVE FRAGRANCE<br><em>IS AN ART.</em></h2>
+  <p class="about-text" data-i18n="about_text">NOIR is born from darkness and gold — a house that treats perfume as identity, not accessory. Leave a trace. Not a noise.</p>
+  <div class="about-stats">
+    <div><b>6</b><span data-i18n="stat_signatures">Signatures</span></div>
+    <div><b>10</b><span data-i18n="stat_notes">Rare notes</span></div>
+    <div><b>3</b><span data-i18n="stat_boxes">Gift boxes</span></div>
+  </div>
+</section>
+
+<section id="best" class="section">
+  <p class="eyebrow center">BEST SELLERS</p>
+  <h2 class="section-title" data-i18n="best_title">Most desired</h2>
+  <div class="product-grid compact" id="bestGrid"></div>
+</section>
+
+<section id="new" class="section">
+  <p class="eyebrow center">NEW ARRIVALS</p>
+  <h2 class="section-title" data-i18n="new_title">Just unveiled</h2>
+  <div class="product-grid compact" id="newGrid"></div>
+</section>
+
+<section id="reviews" class="section">
+  <p class="eyebrow center">VOICES</p>
+  <h2 class="section-title" data-i18n="reviews_title">Worn &amp; remembered</h2>
+  <p class="section-sub" data-i18n="reviews_note">Sample reviews for demonstration.</p>
+  <div class="review-grid" id="reviewGrid"></div>
+</section>
+
+<section id="instagram" class="section">
+  <p class="eyebrow center">@NOIR.FRAGRANCE</p>
+  <h2 class="section-title" data-i18n="insta_title">The dark gallery</h2>
+  <div class="insta-grid" id="instaGrid"></div>
+</section>
+
+<section id="newsletter" class="section newsletter">
+  <h2 class="section-title" data-i18n="news_title">Join the inner circle</h2>
+  <p class="section-sub" data-i18n="news_sub">Private releases and limited editions. Demo form — nothing is sent.</p>
+  <form id="newsletterForm" novalidate>
+    <input type="email" id="newsletterEmail" placeholder="your@email.com" aria-label="Email address" required>
+    <button class="btn gold" type="submit" data-i18n="subscribe">SUBSCRIBE</button>
+  </form>
+  <p class="form-msg" id="newsletterMsg" aria-live="polite"></p>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="footer-logo">NOIR</div>
+  <p class="footer-slogan">LEAVE A TRACE. NOT A NOISE.</p>
+  <nav class="footer-nav">
+    <a href="#collection" data-i18n="nav_collection">Collection</a>
+    <a href="#story" data-i18n="nav_story">Our Story</a>
+    <a href="#finder" data-i18n="nav_finder">Fragrance Finder</a>
+    <a href="#packaging" data-i18n="packaging_link">Packaging</a>
+  </nav>
+  <p class="footer-note" data-i18n="footer_note">NOIR demo experience. Sample products, prices and reviews. 3D bottle model CC0; ingredients image AI-generated.</p>
+  <p class="footer-copy">© 2026 NOIR — The Art of Fragrance</p>
+</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div id="cartScrim" class="scrim" hidden></div>
+<aside id="cartDrawer" class="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="cart-head">
+    <h3 data-i18n="your_bag">Your Bag</h3>
+    <button class="close-x" id="cartClose" aria-label="Close bag">×</button>
+  </div>
+  <div id="cartBody"></div>
+  <div id="cartFoot"></div>
+</aside>
+
+<!-- ===== CHECKOUT ===== -->
+<div id="checkoutOverlay" class="overlay" hidden>
+  <div class="overlay-card wide">
+    <button class="close-x" data-close="checkoutOverlay" aria-label="Close checkout">×</button>
+    <h3 data-i18n="checkout_title">Checkout — Egypt</h3>
+    <p class="demo-note" data-i18n="checkout_demo">Demo checkout: no real order is submitted and no payment is taken.</p>
+    <form id="checkoutForm" novalidate>
+      <label><span data-i18n="full_name">Full name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="phone">Egyptian phone</span><input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+      <label><span data-i18n="phone2">Second phone (optional)</span><input name="phone2" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+      <label><span data-i18n="governorate">Governorate</span>
+        <select name="gov" required>
+          <option value="">—</option>
+          <option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Dakahlia</option>
+          <option>Sharqia</option><option>Gharbia</option><option>Monufia</option><option>Qalyubia</option>
+          <option>Beheira</option><option>Kafr El Sheikh</option><option>Faiyum</option><option>Beni Suef</option>
+          <option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option>
+          <option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>Port Said</option>
+          <option>Ismailia</option><option>Suez</option><option>Damietta</option><option>Matrouh</option>
+          <option>North Sinai</option><option>South Sinai</option><option>New Valley</option>
+        </select></label>
+      <label><span data-i18n="city">City</span><input name="city" required></label>
+      <label class="full"><span data-i18n="address">Full address</span><textarea name="address" required rows="2"></textarea></label>
+      <label class="full"><span data-i18n="notes_field">Notes (optional)</span><input name="notes"></label>
+      <fieldset class="full pay-methods">
+        <legend data-i18n="payment">Payment</legend>
+        <label class="radio"><input type="radio" name="pay" value="cod" checked> <span data-i18n="cod">Cash on Delivery</span></label>
+        <label class="radio disabled"><input type="radio" name="pay" value="card" disabled> <span data-i18n="card_soon">Card — not configured in demo</span></label>
+      </fieldset>
+      <div class="checkout-summary full" id="checkoutSummary"></div>
+      <p class="form-msg full" id="checkoutMsg" aria-live="polite"></p>
+      <button class="btn gold full" type="submit" data-i18n="place_order">PLACE DEMO ORDER</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== CONFIRMATION ===== -->
+<div id="confirmOverlay" class="overlay" hidden>
+  <div class="overlay-card center">
+    <div class="confirm-box" id="confirmBox">
+      <div class="css-bottle confirm-bottle"><i class="cap"></i><i class="neck"></i><i class="body"><b>NOIR</b></i></div>
+      <div class="confirm-base"><span class="box-logo">NOIR</span></div>
+      <div class="unbox-particles" id="confirmParticles"></div>
+    </div>
+    <p class="eyebrow">DEMO ORDER CONFIRMED</p>
+    <h3>YOUR SIGNATURE IS ON ITS WAY.</h3>
+    <p id="confirmDetails"></p>
+    <button class="btn gold" data-close="confirmOverlay" data-i18n="continue">CONTINUE EXPLORING</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="flyDot" aria-hidden="true"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
