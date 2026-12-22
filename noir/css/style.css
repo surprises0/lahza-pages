@@ -585,3 +585,52 @@ html,body{overflow-x:clip}
 @media(max-width:620px){.reveal-left{transform:translateX(-18px)}.reveal-right{transform:translateX(18px)}
 html[dir="rtl"] .reveal-left{transform:translateX(18px)}html[dir="rtl"] .reveal-right{transform:translateX(-18px)}
 .reveal-left.in,.reveal-right.in{transform:none}}
+
+/* ================= V3 REFINEMENT ================= */
+/* Latin brand marks stay LTR inside RTL */
+.logo,.footer-logo,.box-logo,.hero-copy h1,.eyebrow,.intro-tag,.footer-slogan,.css-bottle .body b{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .hero-copy{text-align:center}
+@media(min-width:981px){html[dir="rtl"] .hero-copy{text-align:start}}
+/* hero controls: unified glass bar, clear of bottle base */
+.hero-controls{bottom:64px}
+.hero-controls .chip-btn{background:rgba(8,8,8,.72);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hint{text-shadow:0 2px 12px #000}
+.scroll-hint{bottom:10px}
+@media(max-width:620px){
+  .hero-controls{bottom:58px;padding:0 10px}
+  .hint{display:none}
+  .story-caption{bottom:19svh}
+}
+/* notes orbs: readable labels */
+.orb{font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+@media(max-width:620px){.orb{width:58px;height:58px;margin:-29px;font-size:10.5px}}
+/* collection: richer stage, price + notes hierarchy */
+.product-visual{background:radial-gradient(ellipse 85% 70% at 50% 42%,rgba(198,161,91,.14),transparent 70%)}
+.product-card{box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.product-info .price{font-family:var(--serif);font-size:22px}
+/* gallery tiles get bottles + caption */
+.insta-tile{flex-direction:column;gap:0;padding:18px 10px 14px;cursor:pointer;transition:transform .45s var(--ease),border-color .45s}
+.insta-tile:hover{transform:translateY(-5px);border-color:rgba(198,161,91,.6)}
+.insta-tile .css-bottle{transform:scale(.52);animation:none;margin:-44px 0 -38px}
+.insta-tile span{position:relative;z-index:2}
+.insta-tile small{color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+/* unboxing: bottle stays in frame */
+.unbox-stage{overflow:visible}
+.unbox-stage.s4 .unbox-bottle{transform:translateY(-64px) scale(1) rotateY(0deg)}
+.unbox-stage.open .unbox-bottle{transform:translateY(-64px) scale(1)}
+@media(max-width:620px){.unbox-stage.s4 .unbox-bottle{transform:translateY(-52px) scale(.94) rotateY(0deg)}}
+/* packaging stage depth */
+.pack-stage{background:radial-gradient(ellipse 60% 55% at 50% 46%,rgba(198,161,91,.13),transparent 72%);border-radius:26px}
+/* about/best/new/reviews/newsletter purpose polish */
+.about{background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(198,161,91,.09),transparent 70%);border-radius:32px}
+.review-card{transition:transform .45s var(--ease),border-color .45s}
+.review-card:hover{transform:translateY(-5px);border-color:rgba(198,161,91,.55)}
+.newsletter{border:1px solid var(--border);border-radius:32px;background:linear-gradient(180deg,rgba(198,161,91,.07),rgba(0,0,0,0));margin-bottom:90px}
+/* finder result bottle spacing */
+.finder-result .css-bottle{margin:-8px auto -6px;transform:scale(.82)}
+/* cart thumb bottle not clipped */
+.cart-thumb{overflow:hidden}
+/* detail visual depth */
+.detail-visual{background:radial-gradient(ellipse 75% 62% at 50% 42%,rgba(198,161,91,.16),transparent 72%)}
+
+.unbox-bottle{transform:translateY(96px) scale(.82) rotateY(-180deg)}
