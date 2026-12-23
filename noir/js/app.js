@@ -1,7 +1,5 @@
 import { PRODUCTS, SIZES, NOTES, PACKAGING, REVIEWS, I18N } from './data.js';
-import { initScene } from './scene3d.js';
-import { ING_B64 } from './assets-data.js';
-document.querySelector('.notes-bg').src = 'data:image/webp;base64,' + ING_B64;
+/* notes image: plain lazy file src in HTML (no base64 payload) */
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -42,10 +40,10 @@ function toast(msg) {
     o.textAlign = 'center'; o.textBaseline = 'middle';
     o.fillStyle = '#fff'; o.fillText('N O I R', W / 2, H / 2 - 20);
     const data = o.getImageData(0, 0, W, H).data;
-    const gap = W < 640 ? 5 : 4, targets = [];
+    const gap = W < 640 ? 7 : 4, targets = [];
     for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap)
       if (data[(y * W + x) * 4 + 3] > 128) targets.push([x, y]);
-    const max = W < 640 ? 900 : 1700;
+    const max = W < 640 ? 380 : 1400;
     const step = Math.max(1, Math.floor(targets.length / max));
     parts = targets.filter((_, i) => i % step === 0).map(([tx, ty]) => ({
       x: W / 2 + (Math.random() - .5) * W * .95, y: H / 2 + (Math.random() - .5) * H * .95,
@@ -75,12 +73,12 @@ function toast(msg) {
       ctx.fillStyle = `rgba(${r|0},${g|0},${b|0},${0.25 + e * 0.75})`;
       ctx.beginPath(); ctx.arc(x, y, p.s * (1 + near * 0.7), 0, 7); ctx.fill();
     }
-    if (el < 3300) requestAnimationFrame(frame);
+    if (el < (innerWidth < 640 ? 2300 : 3300)) requestAnimationFrame(frame);
     else finish();
   }
   build(); requestAnimationFrame(frame);
   addEventListener('resize', () => { if (document.body.contains(wrap) && !finished) build(); }, { once: true });
-  setTimeout(finish, 4400);
+  setTimeout(finish, innerWidth < 640 ? 3200 : 4400);
 })();
 
 /* ---------- header / nav / progress ---------- */
@@ -131,8 +129,26 @@ $('#soundBtn').addEventListener('click', e => {
 });
 
 /* ---------- 3D scene + scroll story ---------- */
-const scene = initScene($('#gl'), { onSpray: spraySound });
-window.__noirScene = scene; // test/debug handle
+/* 3D loads lazily after first paint/intro so mobile stays responsive;
+   stub queues calls until the real scene arrives. CSS hero remains as fallback. */
+const scene = { _real: null, _q: [], spray() { this._real ? this._real.spray() : this._q.push(['spray']); },
+  resetView() { this._real?.resetView(); }, setScroll(p) { this._p = p; this._real?.setScroll(p); },
+  tint(h) { this._t = h; this._real?.tint(h); }, get ready() { return !!this._real?.ready; } };
+window.__noirScene = scene;
+function loadScene() {
+  if (scene._loading) return; scene._loading = true;
+  import('./scene3d.js').then(m => {
+    window.__noirQuality = m.QUALITY;
+    document.body.dataset.quality = m.QUALITY;
+    scene._real = m.initScene($('#gl'), { onSpray: spraySound });
+    if (scene._p != null) scene._real.setScroll(scene._p);
+    if (scene._t) scene._real.tint(scene._t);
+    scene._q.forEach(([fn]) => scene._real[fn]());
+  }).catch(err => { console.warn('3D unavailable, CSS fallback stays', err); document.body.classList.add('no-webgl'); });
+}
+/* start 3D after intro settles, or immediately on first interaction */
+setTimeout(loadScene, innerWidth < 640 ? 2600 : 1200);
+addEventListener('pointerdown', loadScene, { once: true, passive: true });
 $('#sprayBtn').addEventListener('click', () => scene.spray());
 $('#resetViewBtn').addEventListener('click', () => {
   scene.resetView();
@@ -524,7 +540,7 @@ function renderFinder() {
   } else {
     const scored = PRODUCTS.map(p => ({ p, s: finderAnswers.filter(a => p.match.includes(a)).length }))
       .sort((a, b) => b.s - a.s || a.p.price - b.p.price);
-    const best = scored[0].p, runner = scored[1].p;
+    const best = scored[0].p, runner = scored[1].p, third = scored[2].p;
     const notes = [...new Set([best.top, best.heart, best.base].join(',').split(',').map(s => s.trim()))];
     card.innerHTML = `
       <div class="finder-progress"><i style="width:100%"></i></div>
@@ -548,6 +564,11 @@ function renderFinder() {
             ${bottleHTML(runner)}
             <div><h4>${runner.name}</h4><p>${runner.desc}</p><p class="price" style="margin:6px 0">${money(runner.price)} <small>/ 100ml demo</small></p></div>
             <button class="btn outline" data-view="${runner.id}">${t('VIEW', 'عرض')}</button>
+          </div>
+          <div class="runner-row">
+            ${bottleHTML(third)}
+            <div><h4>${third.name}</h4><p>${third.desc}</p><p class="price" style="margin:6px 0">${money(third.price)} <small>/ 100ml demo</small></p></div>
+            <button class="btn outline" data-view="${third.id}">${t('VIEW', 'عرض')}</button>
           </div>
         </div>
       </div>

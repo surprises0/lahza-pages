@@ -1,15 +1,28 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { GLB_B64 } from './assets-data.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isMobile = Math.min(innerWidth, innerHeight) < 640 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+const isMobile = Math.min(innerWidth, innerHeight) < 640;
+/* Adaptive quality: keep real 3D on every device, scale cost to capability. */
+export function detectQuality() {
+  const mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 4;
+  const save = navigator.connection?.saveData;
+  if (reduced || save || mem <= 2 || cores <= 2) return 'LOW';
+  if (isMobile || mem <= 4 || cores <= 4) return 'MEDIUM';
+  return 'HIGH';
+}
+export const QUALITY = detectQuality();
+const Q = {
+  LOW:    { dpr: 1,    dustFar: 70,  dustNear: 0,  haze: 70,  drops: 45,  fps: 30, antialias: false, env: 0.55 },
+  MEDIUM: { dpr: 1.25, dustFar: 160, dustNear: 40, haze: 120, drops: 80,  fps: 45, antialias: false, env: 0.75 },
+  HIGH:   { dpr: 2,    dustFar: 520, dustNear: 150,haze: 300, drops: 220, fps: 60, antialias: true,  env: 0.85 }
+}[QUALITY];
 const clamp = THREE.MathUtils.clamp;
 
 export function initScene(canvas, { onSpray } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.6 : 2));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: Q.antialias, powerPreference: QUALITY==='HIGH'?'high-performance':'low-power', alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.dpr));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.22;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -17,15 +30,17 @@ export function initScene(canvas, { onSpray } = {}) {
   scene.fog = new THREE.FogExp2(0x080808, 0.04);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
   camera.position.set(0, 0.35, 11.5); // gentle dolly-in on load
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.85;
+  if (QUALITY === 'HIGH') { // PMREM env is costly on mobile GPUs; lights carry MEDIUM/LOW
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    if ('environmentIntensity' in scene) scene.environmentIntensity = Q.env;
+  }
 
   /* ---- cinematic lighting: key / rim / fill / top spot ---- */
   const key = new THREE.DirectionalLight(0xffe3ae, 3.2); key.position.set(3.5, 4.5, 5); scene.add(key);
   const rim = new THREE.PointLight(0xC6A15B, 55, 30); rim.position.set(-4.5, 2.2, -3); scene.add(rim);
-  const rimCool = new THREE.PointLight(0x8fa8d8, 14, 24); rimCool.position.set(4.5, 0.6, -3.5); scene.add(rimCool);
-  const fill = new THREE.PointLight(0xffe9c4, 12, 22); fill.position.set(-3, 0.4, 5); scene.add(fill);
+  const rimCool = new THREE.PointLight(0x8fa8d8, 14, 24); rimCool.position.set(4.5, 0.6, -3.5); if (QUALITY !== 'LOW') scene.add(rimCool);
+  const fill = new THREE.PointLight(0xffe9c4, 12, 22); fill.position.set(-3, 0.4, 5); if (QUALITY === 'HIGH') scene.add(fill);
   const spot = new THREE.SpotLight(0xffe9bd, 130, 34, 0.46, 0.75, 1.4);
   spot.position.set(0.5, 7, 3.2); scene.add(spot); scene.add(spot.target);
   scene.add(new THREE.AmbientLight(0x40382a, 1.1));
@@ -58,8 +73,8 @@ export function initScene(canvas, { onSpray } = {}) {
     }));
     scene.add(pts); return pts;
   }
-  const dustFar = makeDust(reduced ? 0 : (isMobile ? 200 : 520), 0.03, 0.55, 14, -1.6);
-  const dustNear = makeDust(reduced ? 0 : (isMobile ? 60 : 150), 0.055, 0.8, 10, 0.6);
+  const dustFar = makeDust(reduced ? 0 : Q.dustFar, 0.03, 0.55, 14, -1.6);
+  const dustNear = makeDust(reduced ? 0 : Q.dustNear, 0.055, 0.8, 10, 0.6);
 
   const group = new THREE.Group(); scene.add(group);
   group.position.y = -1.28;
@@ -116,8 +131,7 @@ export function initScene(canvas, { onSpray } = {}) {
   /* ---- bottle model, glassier physical materials ---- */
   const tintMats = [];
   let bottleReady = false;
-  const glbBytes = Uint8Array.from(atob(GLB_B64), c => c.charCodeAt(0));
-  new GLTFLoader().parse(glbBytes.buffer, '', g => {
+  new GLTFLoader().load(QUALITY === 'HIGH' ? 'assets/perfume.glb' : 'assets/perfume-lite.glb', g => {
     const model = g.scene;
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
@@ -200,8 +214,8 @@ export function initScene(canvas, { onSpray } = {}) {
     const points = new THREE.Points(geo, mat); points.frustumCulled = false; scene.add(points);
     return { count, pos, vel, life, geo, mat, baseSize: size };
   }
-  const haze = makeMist(isMobile ? 170 : 300, 0.36, mistTexture(true), 0xf3d391);
-  const drops = makeMist(isMobile ? 110 : 220, 0.07, mistTexture(false), 0xffe9b8);
+  const haze = makeMist(Q.haze, 0.36, mistTexture(true), 0xf3d391);
+  const drops = makeMist(Q.drops, 0.07, mistTexture(false), 0xffe9b8);
   const sprayGlow = new THREE.PointLight(0xffd98a, 0, 10); scene.add(sprayGlow);
   let sprayStart = -10, lastSpray = 0;
   const COOLDOWN = 700;
@@ -241,7 +255,7 @@ export function initScene(canvas, { onSpray } = {}) {
   }
 
   /* ---- interaction: drag rotate w/ tuned inertia, tap = spray, wheel/pinch zoom ---- */
-  const HOME = { rotY: 0.35, rotX: 0.02 };
+  const HOME = { rotY: Math.PI - 0.35, rotX: 0.02 }; // label faces camera
   let rotY = HOME.rotY, rotX = HOME.rotX, velY = 0, velX = 0;
   let baseZoom = 7.4, targetZoom = 11.5, dragging = false, moved = 0, lastX = 0, lastY = 0, downAt = 0;
   let scrollProg = 0, sceneZoom = 7.4, sceneRot = 0, resetting = false, loadT = performance.now(), userZoomed = false;
@@ -292,7 +306,7 @@ export function initScene(canvas, { onSpray } = {}) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     group.position.x = w > 900 ? 2.05 : 0;
-    baseZoom = w < 640 ? 9.7 : 7.0;
+    baseZoom = w < 360 ? 11.2 : w < 640 ? 9.7 : 7.0;
     if (scrollProg < 0.02 && !userZoomed && performance.now() - loadT > 9000) targetZoom = baseZoom;
     [shadow, pedestal, pedestalGlow].forEach(m => m.position.x = group.position.x);
     spot.target.position.set(group.position.x, 0.4, 0);
@@ -323,9 +337,12 @@ export function initScene(canvas, { onSpray } = {}) {
     layer.mat.size = layer.baseSize + Math.min(age, 1.6) * grow;
   }
 
-  function tick() {
+  let lastFrame = 0;
+  function tick(nowMs) {
     requestAnimationFrame(tick);
     if (!visible || document.hidden) return;
+    if (nowMs - lastFrame < 1000 / Q.fps - 2) return; // adaptive frame cap
+    lastFrame = nowMs;
     const t = performance.now() / 1000;
     const rawDt = Math.max(t - (tick.lastT || t), 0.001); tick.lastT = t;
     const dt = Math.min(rawDt, 0.05);
@@ -372,6 +389,7 @@ export function initScene(canvas, { onSpray } = {}) {
   tick();
 
   return {
+    quality: QUALITY,
     spray,
     resetView,
     setScroll(p) {
