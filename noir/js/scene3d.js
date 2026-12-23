@@ -14,13 +14,13 @@ export function detectQuality() {
 }
 export const QUALITY = detectQuality();
 const Q = {
-  LOW:    { dpr: 1,    dustFar: 70,  dustNear: 0,  haze: 70,  drops: 45,  fps: 30, antialias: false, env: 0.55 },
-  MEDIUM: { dpr: 1.25, dustFar: 160, dustNear: 40, haze: 120, drops: 80,  fps: 45, antialias: false, env: 0.75 },
+  LOW:    { dpr: 1,    dustFar: 50,  dustNear: 0,  haze: 50,  drops: 35,  fps: 24, antialias: false, env: 0.55 },
+  MEDIUM: { dpr: 1.15, dustFar: 90,  dustNear: 20, haze: 80,  drops: 55,  fps: 30, antialias: false, env: 0.75 },
   HIGH:   { dpr: 2,    dustFar: 520, dustNear: 150,haze: 300, drops: 220, fps: 60, antialias: true,  env: 0.85 }
 }[QUALITY];
 const clamp = THREE.MathUtils.clamp;
 
-export function initScene(canvas, { onSpray } = {}) {
+export function initScene(canvas, { onSpray, onReady, onError } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: Q.antialias, powerPreference: QUALITY==='HIGH'?'high-performance':'low-power', alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.dpr));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -39,12 +39,12 @@ export function initScene(canvas, { onSpray } = {}) {
   /* ---- cinematic lighting: key / rim / fill / top spot ---- */
   const key = new THREE.DirectionalLight(0xffe3ae, 3.2); key.position.set(3.5, 4.5, 5); scene.add(key);
   const rim = new THREE.PointLight(0xC6A15B, 55, 30); rim.position.set(-4.5, 2.2, -3); scene.add(rim);
-  const rimCool = new THREE.PointLight(0x8fa8d8, 14, 24); rimCool.position.set(4.5, 0.6, -3.5); if (QUALITY !== 'LOW') scene.add(rimCool);
+  const rimCool = new THREE.PointLight(0x8fa8d8, 14, 24); rimCool.position.set(4.5, 0.6, -3.5); if (QUALITY === 'HIGH') scene.add(rimCool);
   const fill = new THREE.PointLight(0xffe9c4, 12, 22); fill.position.set(-3, 0.4, 5); if (QUALITY === 'HIGH') scene.add(fill);
   const spot = new THREE.SpotLight(0xffe9bd, 130, 34, 0.46, 0.75, 1.4);
   spot.position.set(0.5, 7, 3.2); scene.add(spot); scene.add(spot.target);
   scene.add(new THREE.AmbientLight(0x40382a, 1.1));
-  const underGlow = new THREE.PointLight(0xC6A15B, 7, 7); scene.add(underGlow);
+  const underGlow = new THREE.PointLight(0xC6A15B, 7, 7); if (QUALITY !== 'LOW') scene.add(underGlow);
 
   /* ---- golden dust, two depths ---- */
   let _dustTex = null;
@@ -105,10 +105,9 @@ export function initScene(canvas, { onSpray } = {}) {
   pedestalGlow.rotation.x = -Math.PI/2; pedestalGlow.position.y = -1.35; scene.add(pedestalGlow);
 
   /* ---- atomizer head: gold stem + press disc + side nozzle, sits on the cap ---- */
-  const goldMat = new THREE.MeshPhysicalMaterial({
-    color: 0xd9b26a, metalness: 1, roughness: 0.24, clearcoat: 0.6,
-    clearcoatRoughness: 0.3, envMapIntensity: 1.6
-  });
+  const goldMat = QUALITY === 'HIGH'
+    ? new THREE.MeshPhysicalMaterial({ color: 0xd9b26a, metalness: 1, roughness: 0.24, clearcoat: 0.6, clearcoatRoughness: 0.3, envMapIntensity: 1.6 })
+    : new THREE.MeshStandardMaterial({ color: 0xd9b26a, metalness: 1, roughness: 0.28, envMapIntensity: 1.4 });
   const atomizer = new THREE.Group();
   const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, 0.18, 24), goldMat);
   stem.position.y = 0.08;
@@ -145,7 +144,16 @@ export function initScene(canvas, { onSpray } = {}) {
       const converted = mats.map(m => {
         let out = m;
         try {
-          if (!m.isMeshPhysicalMaterial) {
+          if (!m.isMeshPhysicalMaterial && QUALITY !== 'HIGH') {
+            out = new THREE.MeshStandardMaterial({
+              color: m.color ? m.color.clone() : 0xffffff,
+              map: m.map || null,
+              metalness: Math.max(m.metalness ?? 0.1, 0.35),
+              roughness: Math.min((m.roughness ?? 0.4) * 0.62, 0.42),
+              transparent: !!m.transparent, opacity: m.opacity ?? 1,
+              envMapIntensity: 1.3
+            });
+          } else if (!m.isMeshPhysicalMaterial) {
             out = new THREE.MeshPhysicalMaterial({
               color: m.color ? m.color.clone() : 0xffffff,
               map: m.map || null,
@@ -171,7 +179,7 @@ export function initScene(canvas, { onSpray } = {}) {
       });
       o.material = Array.isArray(o.material) ? converted : converted[0];
     });
-    group.add(model); bottleReady = true;
+    group.add(model); bottleReady = true; if (onReady) onReady();
     // engraved gold label on the glass front + neck ring
     const lc = document.createElement('canvas'); lc.width = 512; lc.height = 320;
     const lx = lc.getContext('2d');
@@ -191,7 +199,7 @@ export function initScene(canvas, { onSpray } = {}) {
     const neckRing = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.035, 16, 48), goldMat);
     neckRing.rotation.x = Math.PI/2; neckRing.position.y = 1.86;
     group.add(neckRing);
-  }, undefined, err => console.warn('Bottle model failed, CSS fallback remains in cards', err));
+  }, undefined, err => { console.warn('Bottle model failed, placeholder remains', err); if (onError) onError(err); });
 
   /* ---- spray mist: two layers (fine haze + bright droplets) ---- */
   function mistTexture(soft) {
@@ -316,9 +324,11 @@ export function initScene(canvas, { onSpray } = {}) {
   targetZoom = baseZoom + 3.6; // dolly start, eases to baseZoom in tick
   if (reduced) { targetZoom = baseZoom; camera.position.z = baseZoom; }
 
-  const clock = new THREE.Clock();
-  let visible = true;
-  new IntersectionObserver(en => { visible = en[0].isIntersecting; }).observe(canvas);
+  let visible = true, rafId = 0, running = false;
+  function startLoop() { if (!running && visible && !document.hidden) { running = true; lastFrame = 0; rafId = requestAnimationFrame(tick); } }
+  function stopLoop() { running = false; cancelAnimationFrame(rafId); }
+  new IntersectionObserver(en => { visible = en[0].isIntersecting; visible ? startLoop() : stopLoop(); }).observe(canvas);
+  document.addEventListener('visibilitychange', () => document.hidden ? stopLoop() : startLoop());
 
   function stepMist(layer, dt, age, peak, grow) {
     if (age >= 2.7) { layer.mat.opacity = 0; return; }
@@ -339,7 +349,8 @@ export function initScene(canvas, { onSpray } = {}) {
 
   let lastFrame = 0;
   function tick(nowMs) {
-    requestAnimationFrame(tick);
+    if (!running) return;
+    rafId = requestAnimationFrame(tick);
     if (!visible || document.hidden) return;
     if (nowMs - lastFrame < 1000 / Q.fps - 2) return; // adaptive frame cap
     lastFrame = nowMs;
@@ -386,7 +397,7 @@ export function initScene(canvas, { onSpray } = {}) {
     sprayGlow.intensity = pressAge < 1 ? 30 * Math.max(0, 1 - pressAge / 0.95) : 0;
     renderer.render(scene, camera);
   }
-  tick();
+  startLoop();
 
   return {
     quality: QUALITY,
