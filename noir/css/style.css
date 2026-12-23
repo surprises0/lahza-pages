@@ -634,3 +634,21 @@ html[dir="rtl"] .hero-copy{text-align:center}
 .detail-visual{background:radial-gradient(ellipse 75% 62% at 50% 42%,rgba(198,161,91,.16),transparent 72%)}
 
 .unbox-bottle{transform:translateY(96px) scale(.82) rotateY(-180deg)}
+
+/* ===== V3 mobile performance + polish ===== */
+.section{content-visibility:auto;contain-intrinsic-size:auto 720px}
+#hero,.hero-wrap{content-visibility:visible}
+.main-nav a.active{color:var(--gold)}
+@media(max-width:760px){
+  .product-visual .glow{filter:blur(24px)}
+  .unbox-glow{filter:blur(10px)}
+  .review-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+  .review-card{min-width:82%;scroll-snap-align:center}
+  .orb{animation:none}
+}
+body[data-quality="LOW"] .product-visual .glow{filter:none;opacity:.45}
+body[data-quality="LOW"] #cursorGlow{display:none}
+body.no-webgl #gl{display:none}
+@media(prefers-reduced-motion:reduce){.orb,.css-bottle{animation:none!important}}
+
+@media(max-width:380px){.hero-copy{top:9svh}.hero-ctas .btn{padding:12px 18px;font-size:11px}.hero-sub{font-size:15px}}
