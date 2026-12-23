@@ -2,7 +2,7 @@
   --bg:#080808;--bg2:#111111;--card:#171717;--gold:#C6A15B;--champagne:#E7D7B5;
   --text:#F5F1E9;--muted:#A8A39A;--border:rgba(198,161,91,.20);
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
-  --label:'Montserrat',var(--sans);--ar-head:'Alexandria',sans-serif;--ar-body:'IBM Plex Sans Arabic',sans-serif;
+  --label:'Manrope',var(--sans);--ar-head:'Alexandria',sans-serif;--ar-body:'IBM Plex Sans Arabic',sans-serif;
   --h-hero:clamp(42px,8.5vw,96px);--h-section:clamp(32px,5.5vw,58px);--h-card:clamp(24px,3vw,32px);
   --body:clamp(15px,1.6vw,17px);--small:13px;--label-size:11px;
   --ease:cubic-bezier(.22,1,.36,1);--radius:18px;
@@ -652,3 +652,30 @@ body.no-webgl #gl{display:none}
 @media(prefers-reduced-motion:reduce){.orb,.css-bottle{animation:none!important}}
 
 @media(max-width:380px){.hero-copy{top:9svh}.hero-ctas .btn{padding:12px 18px;font-size:11px}.hero-sub{font-size:15px}}
+
+/* ================= V5: instant intro, hero placeholder, mobile compositing ================= */
+.intro-logo{position:relative;z-index:1}
+#introCanvas{opacity:.85}
+.hero-placeholder{position:absolute;left:50%;bottom:15svh;transform:translateX(-50%);z-index:1;
+  display:flex;flex-direction:column;align-items:center;pointer-events:none;
+  transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.hero-placeholder.gone{opacity:0;transform:translateX(-50%) translateY(14px) scale(.97)}
+.hero-placeholder .css-bottle{animation:floaty 6s ease-in-out infinite}
+.ph-glow{position:absolute;top:6%;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(198,161,91,.30),transparent 68%)}
+.ph-ring{width:270px;height:44px;margin-top:-16px;border:1.5px solid rgba(198,161,91,.55);border-radius:50%;
+  box-shadow:0 0 34px rgba(198,161,91,.25),inset 0 0 24px rgba(198,161,91,.18)}
+.ph-loading{margin-top:14px;font-family:var(--label);font-size:10px;letter-spacing:.5em;text-indent:.5em;color:var(--muted);
+  animation:phPulse 1.8s ease-in-out infinite}
+@keyframes phPulse{0%,100%{opacity:.35}50%{opacity:.9}}
+body.no-webgl .ph-loading{display:none}
+@media(min-width:981px){.hero-placeholder{left:68%;bottom:17svh}}
+@media(max-width:640px){.hero-placeholder{bottom:19svh;scale:.82}.ph-glow{width:230px;height:230px}}
+/* backdrop blur over a live WebGL canvas is a known Android jank source: solid fills on touch/small screens */
+@media(pointer:coarse),(max-width:820px){
+  .chip-btn{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,10,7,.88)}
+  #siteHeader.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,8,8,.96)}
+  .overlay{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.9)}
+  .product-visual .glow{filter:none;opacity:.5}
+  .btn{will-change:auto}
+}

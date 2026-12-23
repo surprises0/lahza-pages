@@ -1,4 +1,4 @@
-import { PRODUCTS, SIZES, NOTES, PACKAGING, REVIEWS, I18N } from './data.js';
+import { PRODUCTS, SIZES, NOTES, PACKAGING, REVIEWS, I18N } from './data.js?v=5';
 /* notes image: plain lazy file src in HTML (no base64 payload) */
 
 const $ = s => document.querySelector(s);
@@ -17,76 +17,67 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
 }
 
-/* ---------- intro: golden particles assemble NOIR + sweep + depth ---------- */
-(function intro() {
+/* ---------- intro particles (enhancement only; NOIR letters are HTML/CSS
+   and the finish/skip lifecycle is the inline script in index.html, so the
+   intro shows even if this module or the fonts are slow) ---------- */
+(function introParticles() {
   const wrap = $('#intro'), canvas = $('#introCanvas');
-  let finished = false;
-  const finish = () => {
-    if (finished) return; finished = true;
-    wrap.classList.add('done');
-    document.body.classList.add('intro-done');
-    setTimeout(() => wrap.remove(), 1150);
-  };
-  $('#introSkip').addEventListener('click', finish);
-  if (reduced) { finish(); return; }
+  if (!wrap || !canvas || reduced || window.__introDone) return;
+  let stopped = false;
+  addEventListener('noir:intro-done', () => { stopped = true; }, { once: true });
   const ctx = canvas.getContext('2d');
   let W, H, parts = [], start = performance.now();
   function build() {
     W = canvas.width = innerWidth; H = canvas.height = innerHeight;
-    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    /* sample the wordmark at half resolution: getImageData on a full phone
+       screen was a multi-hundred-ms main-thread task */
+    const sc = 0.5, ow = Math.ceil(W * sc), oh = Math.ceil(H * sc);
+    const off = document.createElement('canvas'); off.width = ow; off.height = oh;
     const o = off.getContext('2d');
-    const fs = Math.min(W * 0.24, 230);
-    o.font = `600 ${fs}px "Cormorant Garamond", Georgia, serif`;
+    const fs = Math.min(W * 0.24, 230) * sc;
+    o.font = `600 ${fs}px Georgia, serif`;
     o.textAlign = 'center'; o.textBaseline = 'middle';
-    o.fillStyle = '#fff'; o.fillText('N O I R', W / 2, H / 2 - 20);
-    const data = o.getImageData(0, 0, W, H).data;
-    const gap = W < 640 ? 7 : 4, targets = [];
-    for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap)
-      if (data[(y * W + x) * 4 + 3] > 128) targets.push([x, y]);
-    const max = W < 640 ? 380 : 1400;
+    o.fillStyle = '#fff'; o.fillText('N O I R', ow / 2, oh / 2 - 10);
+    const data = o.getImageData(0, 0, ow, oh).data;
+    const gap = W < 640 ? 5 : 3, targets = [];
+    for (let y = 0; y < oh; y += gap) for (let x = 0; x < ow; x += gap)
+      if (data[(y * ow + x) * 4 + 3] > 128) targets.push([x / sc, y / sc]);
+    const max = W < 640 ? 240 : 900;
     const step = Math.max(1, Math.floor(targets.length / max));
     parts = targets.filter((_, i) => i % step === 0).map(([tx, ty]) => ({
       x: W / 2 + (Math.random() - .5) * W * .95, y: H / 2 + (Math.random() - .5) * H * .95,
-      tx, ty, s: Math.random() * 1.7 + .5, d: Math.random() * 750,
+      tx, ty, s: Math.random() * 1.7 + .6, d: Math.random() * 650,
       tw: Math.random() * Math.PI * 2
     }));
   }
   function frame(now) {
-    if (finished) return;
+    if (stopped || !document.body.contains(wrap)) return;
     const el = now - start;
     ctx.clearRect(0, 0, W, H);
-    // depth shadow pass: same particles offset down, dark gold, once assembled
-    const assembled = Math.max(0, Math.min(1, (el - 1500) / 700));
     for (const p of parts) {
-      const k = Math.max(0, Math.min(1, (el - p.d) / 1550));
+      const k = Math.max(0, Math.min(1, (el - p.d) / 1400));
       const e = 1 - Math.pow(1 - k, 3);
       const drift = k >= 1 ? Math.sin(now / 620 + p.tw) * 1.1 : 0;
       const x = p.x + (p.tx - p.x) * e, y = p.y + (p.ty - p.y) * e + drift;
-      if (assembled > 0) {
-        ctx.fillStyle = `rgba(70,50,16,${0.5 * assembled})`;
-        ctx.beginPath(); ctx.arc(x + 3, y + 7, p.s * 1.15, 0, 7); ctx.fill();
-      }
-      // light sweep brightens particles near the sweep band
-      const sweepX = -W * 0.4 + (Math.max(0, el - 1550) / 1500) * W * 1.55;
-      const near = Math.max(0, 1 - Math.abs(x - sweepX) / (W * 0.16));
-      const r = 231 + near * 24, g = 199 + near * 44, b = 140 + near * 90;
-      ctx.fillStyle = `rgba(${r|0},${g|0},${b|0},${0.25 + e * 0.75})`;
-      ctx.beginPath(); ctx.arc(x, y, p.s * (1 + near * 0.7), 0, 7); ctx.fill();
+      ctx.fillStyle = `rgba(238,214,160,${0.2 + e * 0.8})`;
+      ctx.beginPath(); ctx.arc(x, y, p.s, 0, 7); ctx.fill();
     }
-    if (el < (innerWidth < 640 ? 2300 : 3300)) requestAnimationFrame(frame);
-    else finish();
+    if (el < 3200) requestAnimationFrame(frame);
   }
-  build(); requestAnimationFrame(frame);
-  addEventListener('resize', () => { if (document.body.contains(wrap) && !finished) build(); }, { once: true });
-  setTimeout(finish, innerWidth < 640 ? 3200 : 4400);
+  requestAnimationFrame(() => { if (!stopped) { build(); requestAnimationFrame(frame); } });
 })();
 
 /* ---------- header / nav / progress ---------- */
-const header = $('#siteHeader');
+const header = $('#siteHeader'), progressEl = $('#scrollProgress');
+let headerTick = false;
 addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', scrollY > 40);
-  const max = document.documentElement.scrollHeight - innerHeight;
-  $('#scrollProgress').style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  if (headerTick) return; headerTick = true;
+  requestAnimationFrame(() => {
+    headerTick = false;
+    header.classList.toggle('scrolled', scrollY > 40);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progressEl.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+  });
 }, { passive: true });
 $('#menuBtn').addEventListener('click', () => $('#mainNav').classList.toggle('open'));
 $$('#mainNav a').forEach(a => a.addEventListener('click', () => $('#mainNav').classList.remove('open')));
@@ -137,18 +128,30 @@ const scene = { _real: null, _q: [], spray() { this._real ? this._real.spray() :
 window.__noirScene = scene;
 function loadScene() {
   if (scene._loading) return; scene._loading = true;
-  import('./scene3d.js').then(m => {
+  import('./scene3d.js?v=5').then(m => {
     window.__noirQuality = m.QUALITY;
     document.body.dataset.quality = m.QUALITY;
-    scene._real = m.initScene($('#gl'), { onSpray: spraySound });
+    scene._real = m.initScene($('#gl'), {
+      onSpray: spraySound,
+      onReady: () => $('#heroPlaceholder')?.classList.add('gone'),
+      onError: () => document.body.classList.add('no-webgl')
+    });
     if (scene._p != null) scene._real.setScroll(scene._p);
     if (scene._t) scene._real.tint(scene._t);
     scene._q.forEach(([fn]) => scene._real[fn]());
-  }).catch(err => { console.warn('3D unavailable, CSS fallback stays', err); document.body.classList.add('no-webgl'); });
+  }).catch(err => { console.warn('3D unavailable, placeholder stays', err); document.body.classList.add('no-webgl'); });
 }
-/* start 3D after intro settles, or immediately on first interaction */
-setTimeout(loadScene, innerWidth < 640 ? 2600 : 1200);
-addEventListener('pointerdown', loadScene, { once: true, passive: true });
+/* Page is fully interactive first (HTML/CSS intro + hero placeholder).
+   Three.js (~1.4MB source) downloads/parses only after the intro, during
+   idle time, or immediately when the visitor touches the hero/spray. */
+function scheduleScene() {
+  if ('requestIdleCallback' in window) requestIdleCallback(loadScene, { timeout: 3500 });
+  else setTimeout(loadScene, 600);
+}
+if (window.__introDone) scheduleScene();
+else addEventListener('noir:intro-done', scheduleScene, { once: true });
+setTimeout(loadScene, 9000); /* hard fallback if intro event was missed */
+$('#hero').addEventListener('pointerdown', loadScene, { once: true, passive: true });
 $('#sprayBtn').addEventListener('click', () => scene.spray());
 $('#resetViewBtn').addEventListener('click', () => {
   scene.resetView();
@@ -176,7 +179,11 @@ function onStoryScroll() {
     caption.classList.add('show');
   } else caption.classList.remove('show');
 }
-addEventListener('scroll', onStoryScroll, { passive: true }); onStoryScroll();
+let storyTick = false;
+addEventListener('scroll', () => {
+  if (storyTick) return; storyTick = true;
+  requestAnimationFrame(() => { storyTick = false; onStoryScroll(); });
+}, { passive: true }); onStoryScroll();
 
 /* ---------- notes: layer filter, parallax, animated detail ---------- */
 let notesLayer = 'ALL';
@@ -777,8 +784,15 @@ $('#newsletterForm').addEventListener('submit', e => {
   }), { threshold: 0.12 });
   $$('.reveal,.reveal-left,.reveal-right,.reveal-zoom,.section-title').forEach(el => io.observe(el));
   // safety: never leave in-viewport content hidden if IO is delayed (slow devices)
-  const revealCheck = () => $$('.reveal:not(.in),.reveal-left:not(.in),.reveal-right:not(.in),.reveal-zoom:not(.in),.section-title:not(.in)')
-    .forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.92 && r.bottom > 0) el.classList.add('in'); });
+  let revealTick = false;
+  const revealCheck = () => {
+    if (revealTick) return; revealTick = true;
+    requestAnimationFrame(() => {
+      revealTick = false;
+      $$('.reveal:not(.in),.reveal-left:not(.in),.reveal-right:not(.in),.reveal-zoom:not(.in),.section-title:not(.in)')
+        .forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.92 && r.bottom > 0) el.classList.add('in'); });
+    });
+  };
   addEventListener('scroll', revealCheck, { passive: true });
   setTimeout(revealCheck, 600);
 
