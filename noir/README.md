@@ -116,3 +116,10 @@ packaging ×3, unboxing mid/open, finder result, checkout, confirmation, reviews
 RTL Arabic, reduced motion), driven by a headless-Chrome script with functional assertions
 (filter counts, mist opacity, atomizer travel, cooldown, staged unboxing classes, finder
 back/result/runner-up, checkout demo order, overflow and touch-target checks, console errors).
+
+## V3 mobile performance (23 Dec 2026)
+- Removed 1.9MB base64 assets-data.js from startup; GLB loads as binary, notes image as lazy file.
+- Adaptive quality HIGH/MEDIUM/LOW (memory/cores/save-data/reduced-motion): DPR cap 2/1.25/1, particle + frame caps, PMREM env only HIGH, perfume-lite.glb (651KB, resized textures) on MEDIUM/LOW, full GLB on HIGH.
+- 3D scene lazy-loads after intro/interaction; page interactive first. Intro particles capped on mobile.
+- Emulation (390px, 4x CPU throttle, SwiftShader): load 9.2s→1.2s, initial transfer ~4.0MB→1.5MB, max long task ~9.1s→~1.25s. FPS in SwiftShader is not representative; real-phone verdict pending.
+- Backup of V3 pre-upgrade: workspace/noir-perfume-backup-v3/
