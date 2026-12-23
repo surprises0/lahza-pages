@@ -12,21 +12,54 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' fill='%23C6A15B' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&family=Alexandria:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<!-- fonts load async: never block first paint / intro on Google Fonts -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet"></noscript>
+<style>
+/* critical: intro + page bg paint immediately, before style.css/fonts/JS */
+html,body{background:#080808;margin:0}
+#intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 80% 60% at 50% 46%,#171106 0%,#000 70%);transition:opacity .9s cubic-bezier(.22,1,.36,1);font-family:Georgia,'Times New Roman',serif}
+#intro.done{opacity:0;pointer-events:none}
+.intro-logo{display:flex;gap:.2em;font-size:min(16.5vw,150px);font-weight:600;line-height:1;color:#E7D7B5;direction:ltr}
+.intro-logo span{opacity:0;transform:translateY(26px);filter:blur(10px);background:linear-gradient(180deg,#F6E9C8,#C6A15B 62%,#8a6c34);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:introLetter 1.15s cubic-bezier(.22,1,.36,1) forwards}
+.intro-logo span:nth-child(2){animation-delay:.14s}.intro-logo span:nth-child(3){animation-delay:.28s}.intro-logo span:nth-child(4){animation-delay:.42s}
+@keyframes introLetter{to{opacity:1;transform:none;filter:blur(0)}}
+.intro-tag{position:absolute;top:calc(50% + 104px);left:0;right:0;text-align:center;font-size:10px;letter-spacing:.5em;color:#A8A39A;opacity:0;animation:introFade 1s ease .95s forwards;font-family:system-ui,sans-serif}
+@keyframes introFade{to{opacity:1}}
+#introSkip{position:absolute;bottom:34px;right:28px;z-index:2;min-height:44px;padding:10px 16px;border:1px solid rgba(198,161,91,.35);border-radius:999px;background:none;color:#E7D7B5;font-size:11px;letter-spacing:.22em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.intro-logo span,.intro-tag{animation-duration:.01ms;animation-delay:0s}}
+</style>
+<link rel="stylesheet" href="css/style.css?v=5">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js?v=5","three/addons/loaders/GLTFLoader.js":"./lib/addons/loaders/GLTFLoader.js?v=5","three/addons/environments/RoomEnvironment.js":"./lib/addons/environments/RoomEnvironment.js?v=5","three/addons/":"./lib/addons/"}}</script>
 </head>
 <body>
 
 <!-- ===== INTRO ===== -->
 <div id="intro" aria-hidden="true">
   <canvas id="introCanvas"></canvas>
+  <div class="intro-logo" aria-label="NOIR"><span>N</span><span>O</span><span>I</span><span>R</span></div>
   <div class="intro-sweep" aria-hidden="true"></div>
   <div class="intro-floor" aria-hidden="true"></div>
   <div class="intro-line"></div>
   <p class="intro-tag">THE ART OF FRAGRANCE</p>
   <button id="introSkip" class="ghost-btn">Skip intro</button>
 </div>
+<script>
+/* Intro lifecycle lives here, independent of the deferred module bundle:
+   visible from HTML/CSS, skippable immediately, timer starts after first paint. */
+(function(){var wrap=document.getElementById('intro');if(!wrap)return;var done=false;
+function finish(){if(done)return;done=true;window.__introDone=true;
+  wrap.classList.add('done');document.body.classList.add('intro-done');
+  try{dispatchEvent(new Event('noir:intro-done'))}catch(e){}
+  setTimeout(function(){wrap.remove()},1000);}
+window.__finishIntro=finish;
+document.getElementById('introSkip').addEventListener('click',finish);
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+requestAnimationFrame(function(){requestAnimationFrame(function(){
+  setTimeout(finish,reduced?500:(innerWidth<640?2800:3400));});});
+setTimeout(finish,6000); /* hard cap: intro can never trap the page */
+})();
+</script>
 
 <!-- ===== HEADER ===== -->
 <header id="siteHeader">
@@ -65,6 +98,12 @@
 <section id="hero" class="hero-wrap">
   <div class="hero-sticky">
     <canvas id="gl" aria-label="Interactive 3D NOIR perfume bottle. Drag to rotate, tap the bottle to spray."></canvas>
+    <div class="hero-placeholder" id="heroPlaceholder" aria-hidden="true">
+      <div class="ph-glow"></div>
+      <div class="css-bottle big"><i class="cap"></i><i class="neck"></i><i class="body"><b>NOIR</b></i></div>
+      <div class="ph-ring"></div>
+      <p class="ph-loading">NOIR</p>
+    </div>
     <div class="hero-vignette"></div>
     <div class="hero-copy" id="heroCopy">
       <p class="eyebrow">NOIR — THE ART OF FRAGRANCE</p>
@@ -331,6 +370,6 @@
 <div id="flyDot" aria-hidden="true"></div>
 <div id="cursorGlow" aria-hidden="true"></div>
 
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>
