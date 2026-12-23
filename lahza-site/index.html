@@ -1,263 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LAHZA | لحظة — هدايا رقمية ومفاجآت شخصية</title>
-<meta name="description" content="LAHZA لحظة: هدايا رقمية وتجارب مفاجآت شخصية لأعياد الميلاد والحب والذكرى السنوية والاعتذار والتخرج، بصوركم ورسائلكم وذكرياتكم في تجربة تفاعلية على الموبايل.">
-<meta property="og:title" content="LAHZA | لحظة — مش مجرد هدية... دي لحظة بتفضل عايشة">
-<meta property="og:description" content="حوّل مشاعرك وذكرياتك لهدية رقمية مختلفة، معمولة مخصوص لشخص غالي عليك.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#541C35">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#541C35">
+  <title>LAHZA | لحظة — هدايا رقمية تصنع ذكرى</title>
+  <meta name="description" content="حوّل مشاعرك وذكرياتك لهدية رقمية شخصية من لحظة. تجارب تفاعلية ورسائل وألبومات ذكريات ومفاجآت QR.">
+  <meta property="og:title" content="LAHZA | لحظة">
+  <meta property="og:description" content="مش مجرد هدية... دي لحظة بتفضل عايشة.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">تخطي للمحتوى</a>
-<header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="LAHZA لحظة — الرئيسية"><span class="logo-en" dir="ltr">LAHZA</span><span class="logo-ar">لحظة</span></a>
-  <nav class="nav-links" aria-label="التنقل الرئيسي">
-    <a href="#top">الرئيسية</a><a href="#categories">اكتشف الهدايا</a><a href="#experiences">التجارب</a>
-    <a href="#how">طريقة الطلب</a><a href="#faq">الأسئلة الشائعة</a>
-  </nav>
-  <a class="btn btn-primary nav-cta" href="#builder">اصنع مفاجأتك</a>
-  <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
-</header>
-<div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#top">الرئيسية</a><a href="#categories">اكتشف الهدايا</a><a href="#experiences">التجارب</a>
-  <a href="#builder">صانع المفاجآت</a><a href="#how">طريقة الطلب</a><a href="#faq">الأسئلة الشائعة</a>
-  <a class="btn btn-primary" href="#builder">اصنع مفاجأتك</a>
-</div>
-
-<main id="main">
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-copy reveal">
-    <p class="eyebrow">LAHZA | لحظة ✦ هدايا رقمية شخصية</p>
-    <h1>في لحظات... بتفضل معانا العمر كله.</h1>
-    <p class="lead">حوّل مشاعرك وذكرياتك لهدية رقمية مختلفة، معمولة مخصوص لشخص غالي عليك.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#builder">اصنع مفاجأتك</a>
-      <a class="btn btn-ghost" href="#experiences">شوف التجارب</a>
-    </div>
-    <p class="hero-note">صوركم ورسائلكم وأغانيكم... في تجربة واحدة تتفتح من الموبايل.</p>
-  </div>
-  <div class="hero-art reveal" aria-hidden="true">
-    <div class="envelope-art">
-      <div class="env-letter"><span class="env-heart">♥</span><p>ليكِ رسالة...</p><small>افتحي الظرف</small></div>
-      <div class="env-body"></div><div class="env-flap"></div><div class="env-seal">L</div>
-    </div>
-    <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">♥</span>
-  </div>
-</section>
-
-<!-- CATEGORIES -->
-<section class="section" id="categories">
-  <p class="eyebrow center">المناسبات</p>
-  <h2>اختار اللحظة اللي عايز تصنعها</h2>
-  <div class="grid cats" id="catGrid"></div>
-</section>
-
-<!-- EXPERIENCES -->
-<section class="section alt" id="experiences">
-  <p class="eyebrow center">التجارب</p>
-  <h2>مش مجرد صفحة... دي تجربة كاملة.</h2>
-  <p class="sub">جرّب بنفسك دلوقتي — كل نموذج تحت شغال فعليًا، دوس وافتح.</p>
-
-  <div class="demos">
-    <article class="demo reveal" id="demo-envelope">
-      <h3 dir="ltr">The Secret Envelope</h3><p>ظرف رقمي يفتح ليكشف رسالة خاصة.</p>
-      <button class="stage envelope-stage" data-demo="envelope" aria-label="افتح الظرف التجريبي">
-        <span class="mini-env"><span class="mini-letter">♥<br><small>أنتِ أجمل لحظة في يومي</small></span><span class="mini-flap"></span><span class="mini-seal">L</span></span>
-      </button>
-      <div class="demo-actions"><span class="demo-hint">دوس على الظرف</span><button class="btn btn-small btn-ghost" data-reset="envelope">إعادة التجربة</button></div>
-    </article>
-
-    <article class="demo reveal" id="demo-box">
-      <h3 dir="ltr">The Gift Box</h3><p>صندوق هدية تفاعلي يفتح تدريجيًا.</p>
-      <button class="stage box-stage" data-demo="box" aria-label="افتح صندوق الهدية التجريبي">
-        <span class="giftbox"><span class="gb-lid"></span><span class="gb-body"></span><span class="gb-ribbon"></span><span class="gb-burst">✦ ♥ ✦<br><small>مفاجأة!</small></span></span>
-      </button>
-      <div class="demo-actions"><span class="demo-hint">دوس على الصندوق</span><button class="btn btn-small btn-ghost" data-reset="box">إعادة التجربة</button></div>
-    </article>
-
-    <article class="demo reveal" id="demo-letter">
-      <h3 dir="ltr">Love Letter</h3><p>رسالة رومانسية بتصميم أنيق تتكتب قدامك.</p>
-      <div class="stage letter-stage">
-        <div class="paper"><p class="paper-to">إلى أغلى الناس،</p><p class="typewriter" id="typewriter" aria-live="polite"></p><p class="paper-sign">— من قلب بيحبك</p></div>
+  <div class="announcement"><span class="sparkle">✦</span> كل حكاية تستاهل تتقال بطريقة مختلفة <span class="sparkle">✦</span></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" aria-label="LAHZA الرئيسية"><span class="brand-mark">L</span><span><b>LAHZA</b><small>لحظة</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+      <a href="#home">الرئيسية</a><a href="#categories">اكتشف الهدايا</a><a href="#experiences">التجارب</a><a href="#how">طريقة الطلب</a><a href="#faq">الأسئلة الشائعة</a>
+      <a class="nav-cta" href="#builder">اصنع مفاجأتك <span>↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i></i> هدايا رقمية معمولة بحكايتك</span>
+        <h1>في لحظات...<br><em>بتفضل معانا</em><br>العمر كله.</h1>
+        <p>حوّل مشاعرك وذكرياتك لهدية رقمية مختلفة، معمولة مخصوص لشخص غالي عليك. تفاصيل صغيرة، وإحساس كبير.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#builder">اصنع مفاجأتك <span>←</span></a><a class="text-link" href="#experiences">اكتشف التجارب <span>↙</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><span>♥</span><span>✦</span><span>∞</span></div><p>كل هدية تبدأ بفكرة...<b>وتنتهي بذكرى.</b></p></div>
       </div>
-      <div class="demo-actions"><button class="btn btn-small btn-primary" data-demo="letter">اكتب الرسالة</button><button class="btn btn-small btn-ghost" data-reset="letter">إعادة التجربة</button></div>
-    </article>
-
-    <article class="demo reveal" id="demo-memories">
-      <h3 dir="ltr">Our Memories</h3><p>رحلة زمنية من الصور والذكريات — دوس على كل ذكرى.</p>
-      <div class="stage memories-stage" id="memoriesStage"></div>
-      <div class="demo-actions"><span class="demo-hint" id="memHint">اكتشفت 0 من 4 ذكريات</span><button class="btn btn-small btn-ghost" data-reset="memories">إعادة التجربة</button></div>
-    </article>
-  </div>
-
-  <div class="grid exp-cards">
-    <article class="card reveal"><div class="card-art art-birthday" aria-hidden="true">🎂</div><h3 dir="ltr">Birthday Surprise</h3><p>تجربة عيد ميلاد بعدّ تنازلي وشموع ومفاجأة في الآخر.</p><a class="btn btn-small btn-ghost" href="#builder" data-preset-occasion="عيد ميلاد" data-preset-exp="صندوق هدية">اصنع زيها</a></article>
-    <article class="card reveal"><div class="card-art art-qr" aria-hidden="true">▦</div><h3 dir="ltr">QR Surprise</h3><p>كود QR يطبع على كارت أو علبة هدية ويفتح تجربة شخصية.</p><a class="btn btn-small btn-ghost" href="#qr">شوف فكرة QR</a></article>
-  </div>
-</section>
-
-<!-- BUILDER -->
-<section class="section" id="builder">
-  <p class="eyebrow center">صانع المفاجآت</p>
-  <h2>كوّن فكرة هديتك في خطوات بسيطة</h2>
-  <p class="sub">اختياراتك بتفضل محفوظة وانت بتتنقل بين الخطوات، والمعاينة بتتحدث لحظيًا.</p>
-  <div class="builder reveal">
-    <div class="progress" role="progressbar" aria-label="تقدم صانع المفاجآت" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progressBar"><span id="progressFill"></span></div>
-    <p class="step-label" id="stepLabel">الخطوة 1 من 5 — نوع المناسبة</p>
-
-    <div class="builder-grid">
-      <div class="builder-main">
-        <fieldset class="bstep" data-step="1"><legend>إيه المناسبة؟</legend><div class="chips" data-field="occasion"></div></fieldset>
-        <fieldset class="bstep" data-step="2" hidden><legend>شكل التجربة</legend><div class="chips" data-field="experience"></div></fieldset>
-        <fieldset class="bstep" data-step="3" hidden><legend>خصّص المحتوى</legend>
-          <label>اسم الشخص اللي هتفرحه <input type="text" id="f-recipient" maxlength="40" placeholder="مثال: سارة" autocomplete="off"></label>
-          <label>اسمك (المرسل) <input type="text" id="f-sender" maxlength="40" placeholder="مثال: أحمد" autocomplete="off"></label>
-          <label>رسالتك الشخصية <textarea id="f-message" rows="3" maxlength="300" placeholder="اكتب كلام من قلبك..."></textarea></label>
-          <label>تاريخ المناسبة (اختياري) <input type="date" id="f-date"></label>
-          <label>طابع التصميم</label>
-          <div class="chips" data-field="theme"></div>
-          <p class="field-note">الصور والأغاني بتتبعت وقت تنفيذ الطلب، مش هنا — عشان خصوصيتك.</p>
-        </fieldset>
-        <fieldset class="bstep" data-step="4" hidden><legend>المعاينة</legend>
-          <p>دي معاينة حقيقية لاختياراتك زي ما هتظهر فكرتها. التصميم النهائي بيتعمل مخصوص ليك.</p>
-          <div id="previewSummary" class="summary"></div>
-        </fieldset>
-        <fieldset class="bstep" data-step="5" hidden><legend>الطلب</legend>
-          <div id="orderSummary" class="summary"></div>
-          <p class="field-note" id="waNote"></p>
-          <div class="order-actions">
-            <a class="btn btn-primary" id="waBtn" href="#" target="_blank" rel="noopener" hidden>ابعت الطلب على واتساب</a>
-            <button class="btn btn-ghost" id="copyBtn" type="button">انسخ رسالة الطلب</button>
-            <a class="btn btn-ghost" href="https://t.me/lahza_gifts_bot" target="_blank" rel="noopener">أو اطلب من بوت تيليجرام</a>
-          </div>
-          <label class="msg-preview-label">رسالة الطلب الجاهزة<textarea id="msgPreview" rows="9" readonly></textarea></label>
-        </fieldset>
-        <p class="builder-error" id="builderError" role="alert" hidden></p>
-        <div class="builder-nav">
-          <button class="btn btn-ghost" id="backBtn" type="button" hidden>رجوع</button>
-          <button class="btn btn-primary" id="nextBtn" type="button">التالي</button>
-        </div>
+      <div class="hero-art reveal" aria-label="تصميم ظرف هدية تفاعلي">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span class="floating-note note-one">made with love</span><span class="floating-note note-two">♡ لحظة خاصة</span>
+        <button class="hero-envelope" id="heroEnvelope" aria-label="اضغط لفتح الظرف"><span class="env-letter"><small>إلى شخص مميز</small><b>أنت أجمل<br>تفاصيل الحكاية.</b><i>بكل حب، LAHZA</i></span><span class="env-back"></span><span class="env-flap"></span><span class="env-front"></span><span class="env-seal">L</span></button>
+        <span class="art-caption">اضغط على الظرف وافتح رسالتك ♡</span>
       </div>
-      <aside class="phone-preview" aria-label="معاينة حية للهدية">
-        <div class="phone" id="phonePreview">
-          <p class="phone-occasion" id="pv-occasion">مناسبتك</p>
-          <p class="phone-exp" id="pv-experience">شكل التجربة</p>
-          <div class="phone-heart" aria-hidden="true">♥</div>
-          <p class="phone-to" id="pv-to">لأغلى الناس</p>
-          <p class="phone-msg" id="pv-msg">رسالتك هتظهر هنا...</p>
-          <p class="phone-from" id="pv-from"></p>
-          <p class="phone-date" id="pv-date"></p>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
+      <a class="scroll-cue" href="#categories"><span></span> اكتشف عالم لحظة</a>
+    </section>
 
-<!-- TIMELINE -->
-<section class="section alt" id="timeline">
-  <p class="eyebrow center">رحلة الذكريات</p>
-  <h2>حكايتكم... محطة محطة</h2>
-  <p class="sub"><span class="demo-badge">نموذج تجريبي</span> التواريخ والنصوص دي أمثلة، حكايتك الحقيقية بتتحط بصوركم وكلامكم.</p>
-  <ol class="timeline" id="timelineList"></ol>
-</section>
+    <section class="intro-strip"><p>مش مجرد هدية <span>✦</span> دي تجربة شخصية <span>✦</span> معمولة علشان تفضل</p></section>
 
-<!-- QR -->
-<section class="section" id="qr">
-  <p class="eyebrow center" dir="ltr">QR STUDIO</p>
-  <h2>هديتك تبدأ بمسحة واحدة</h2>
-  <div class="qr-grid">
-    <div class="reveal">
-      <p>اطبع كود QR على كارت أو ستيكر على علبة الهدية، واللي بتحبه يعمل سكان فيفتح تجربته الشخصية على طول.</p>
-      <ul class="ticks">
-        <li>ينفع على كارت، صورة، أو أول علبة الهدية.</li>
-        <li>الكود التجريبي هنا بيولّد محليًا في متصفحك لأي رابط تكتبه.</li>
-        <li>رابط الهدية المنشور نفسه بيتعمل وقت تنفيذ طلبك، والكود بيتربط بيه.</li>
-      </ul>
-      <label class="qr-label">جرّب: اكتب أي رابط وولّد الكود
-        <input type="url" id="qrInput" placeholder="https://example.com" dir="ltr">
-      </label>
-      <div class="order-actions">
-        <button class="btn btn-primary" id="qrGen" type="button">ولّد الكود</button>
-        <button class="btn btn-ghost" id="qrDemo" type="button">جرّب النموذج</button>
+    <section class="section-shell section-space" id="categories">
+      <div class="section-heading reveal"><div><span class="eyebrow">اختار حكايتك</span><h2>كل مناسبة ليها <em>لحظة.</em></h2></div><p>مهما كانت المناسبة، هنساعدك تحوّل إحساسك لتجربة تتفتح وتتعاش.</p></div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card cat-love" data-occasion="حب ورومانسية"><span class="category-icon">♡</span><span class="category-count">01 / LOVE</span><b>حب ورومانسية</b><small>كلام من القلب، بطريقة مختلفة</small><i>اكتشف الفكرة ↙</i></button>
+        <button class="category-card cat-birthday" data-occasion="عيد ميلاد"><span class="category-icon">✷</span><span class="category-count">02 / BIRTHDAY</span><b>عيد ميلاد</b><small>خلي يومه يبدأ بمفاجأة</small><i>اكتشف الفكرة ↙</i></button>
+        <button class="category-card cat-memory" data-occasion="ذكرى سنوية"><span class="category-icon">∞</span><span class="category-count">03 / MEMORIES</span><b>ذكرى سنوية</b><small>كل تفصيلة ليها حكاية</small><i>اكتشف الفكرة ↙</i></button>
+        <button class="category-card cat-apology" data-occasion="اعتذار ومصالحة"><span class="category-icon">✉</span><span class="category-count">04 / SORRY</span><b>اعتذار ومصالحة</b><small>رسالة صادقة تفتح باب جديد</small><i>اكتشف الفكرة ↙</i></button>
+        <button class="category-card cat-success" data-occasion="تخرج ونجاح"><span class="category-icon">✦</span><span class="category-count">05 / SUCCESS</span><b>تخرج ونجاح</b><small>احتفل بمشوار يستاهل</small><i>اكتشف الفكرة ↙</i></button>
+        <button class="category-card cat-friends" data-occasion="صداقة وذكريات"><span class="category-icon">☼</span><span class="category-count">06 / FRIENDS</span><b>صداقة وذكريات</b><small>ضحكة وصورة وألف ذكرى</small><i>اكتشف الفكرة ↙</i></button>
       </div>
-      <p class="field-note" id="qrNote">النموذج التجريبي بيفتح صفحة التجارب في الموقع ده.</p>
-    </div>
-    <div class="qr-card reveal" aria-label="بطاقة QR تجريبية">
-      <p class="qr-card-brand"><span dir="ltr">LAHZA</span> لحظة</p>
-      <div class="qr-box" id="qrBox" role="img" aria-label="كود QR تجريبي"></div>
-      <p>امسح الكود... في لحظة مستنياك ♥</p>
-      <span class="demo-badge">QR تجريبي</span>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- WHY -->
-<section class="section alt" id="why">
-  <p class="eyebrow center">ليه لحظة؟</p>
-  <h2>ليه تختار لحظة؟</h2>
-  <div class="grid why-grid" id="whyGrid"></div>
-</section>
+    <section class="experience-section section-space" id="experiences"><div class="section-shell">
+      <div class="section-heading reveal"><div><span class="eyebrow">جرّب بنفسك</span><h2>مش مجرد صفحة...<br><em>دي تجربة كاملة.</em></h2></div><p>اتفرج على نماذج بسيطة من الأفكار اللي ممكن تتحول لهديتك الخاصة.</p></div>
+      <div class="experience-layout"><div class="experience-tabs" id="experienceTabs" role="tablist" aria-label="اختار تجربة"><button class="experience-tab active" data-demo="envelope"><span>01</span><b>الظرف السري</b><i>رسالة تتكشف واحدة واحدة</i></button><button class="experience-tab" data-demo="gift"><span>02</span><b>صندوق المفاجأة</b><i>افتح الهدية وشوف اللي جواها</i></button><button class="experience-tab" data-demo="letter"><span>03</span><b>جواب من القلب</b><i>رسالة بتفاصيلك</i></button><button class="experience-tab" data-demo="birthday"><span>04</span><b>عيد ميلاد مختلف</b><i>لحظة احتفال تفاعلية</i></button></div>
+        <div class="demo-stage" id="demoStage" aria-live="polite"><div class="demo-envelope-wrap"><button class="demo-envelope" id="demoEnvelope" aria-label="افتح الظرف"><span class="demo-paper"><b>إلى أغلى الناس...</b><small>وجودك في حياتي هو أجمل صدفة.</small><i>بكل حب ♡</i></span><span class="demo-flap"></span><span class="demo-seal">L</span></button><p>اضغط على الظرف عشان تفتح الرسالة</p></div></div>
+      </div><div class="demo-foot"><span>✦ نموذج تجريبي — المحتوى قابل للتخصيص</span><button id="replayDemo" class="replay-link">إعادة التجربة ↻</button></div>
+    </div></section>
 
-<!-- HOW -->
-<section class="section" id="how">
-  <p class="eyebrow center">طريقة الطلب</p>
-  <h2>من فكرتك لحد لحظة المفاجأة</h2>
-  <ol class="steps" id="howSteps"></ol>
-</section>
+    <section class="builder-section section-space" id="builder"><div class="section-shell builder-shell">
+      <div class="builder-intro"><span class="eyebrow">خلينا نبدأ الحكاية</span><h2>اصنع مفاجأتك<br><em>على مزاجك.</em></h2><p>جاوب على كام سؤال بسيط، وشوف تصور أولي لهديتك قبل ما تبعت طلبك.</p><div class="builder-stamp">MADE<br><b>FOR</b><br>YOU <span>♡</span></div></div>
+      <div class="builder-card"><div class="builder-top"><div><span class="mini-label">YOUR GIFT, YOUR STORY</span><b id="stepCounter">الخطوة 1 من 5</b></div><span class="builder-mark">L.</span></div><div class="progress-track"><span id="progressFill"></span></div><div id="builderStep" class="builder-content"></div><p id="builderError" class="form-error" role="alert"></p><div class="builder-controls"><button class="button button-quiet" id="builderBack" disabled>رجوع</button><button class="button button-primary" id="builderNext">التالي <span>←</span></button></div></div>
+    </div></section>
 
-<!-- PRICING -->
-<section class="section alt" id="pricing">
-  <p class="eyebrow center">الأسعار</p>
-  <h2>كل لحظة ليها تفاصيلها</h2>
-  <p class="sub">السعر بيتحسب حسب نوع التجربة ودرجة التخصيص — اطلب عرض سعر وهتعرف التفاصيل قبل ما تقرر.</p>
-  <div class="grid price-grid" id="priceGrid"></div>
-</section>
+    <section class="timeline-section section-space"><div class="section-shell"><div class="section-heading reveal"><div><span class="eyebrow">حكاية من الذكريات</span><h2>مشوار صغير...<br><em>ومعاني كتير.</em></h2></div><p>رتّب لحظاتكم في خط زمني يحكي القصة من أولها لحد النهارده.</p></div><div class="timeline" id="memoryTimeline"><article class="timeline-item"><span class="timeline-dot">01</span><div class="timeline-card"><small>THE BEGINNING</small><h3>أول مرة اتقابلنا</h3><p>كل الحكاية بدأت من لحظة بسيطة، بس فضلت في القلب.</p></div></article><article class="timeline-item"><span class="timeline-dot">02</span><div class="timeline-card"><small>A LITTLE MEMORY</small><h3>أول صورة</h3><p>صورة واحدة قدرت تحتفظ بإحساس يوم كامل.</p></div></article><article class="timeline-item"><span class="timeline-dot">03</span><div class="timeline-card"><small>THE BEST DAY</small><h3>يوم مش بيتنسي</h3><p>تفصيلة صغيرة بنفتكرها كل مرة ونبتسم.</p></div></article><article class="timeline-item"><span class="timeline-dot">04</span><div class="timeline-card"><small>TO BE CONTINUED</small><h3>والأحلى لسه جاي</h3><p>لسه في ذكريات كتير مستنية تتكتب.</p></div></article></div><p class="demo-disclaimer">* دي أمثلة توضيحية، وتقدر تستبدلها بذكرياتك وصورك.</p></div></section>
 
-<!-- TESTIMONIALS (demo-labeled, hideable) -->
-<section class="section" id="voices" hidden>
-  <p class="eyebrow center">آراء العملاء</p>
-  <h2>قالوا عن لحظاتهم</h2>
-  <p class="sub"><span class="demo-badge">أمثلة تجريبية</span> دي مش شهادات عملاء حقيقية — القسم هيتفعّل بآراء فعلية.</p>
-  <div class="grid" id="voicesGrid"></div>
-</section>
+    <section class="qr-section section-space" id="qrStudio"><div class="section-shell qr-layout"><div class="qr-copy"><span class="eyebrow">A SCAN, A SURPRISE</span><h2>هدية صغيرة...<br><em>وراها حكاية.</em></h2><p>حوّل رابط أو رسالة قصيرة إلى QR Code. اطبعه على كارت أو ضيفه مع الهدية، وخلي المفاجأة تبدأ بمجرد المسح.</p><ul><li>سهل المشاركة والطباعة</li><li>توليد QR مباشرة من المتصفح</li><li>من غير تسجيل أو اشتراك</li></ul></div><div class="qr-tool"><div class="qr-tool-head"><span>QR STUDIO</span><span class="live-dot">● LIVE</span></div><label for="qrInput">اكتب رابط أو رسالة قصيرة</label><textarea id="qrInput" rows="3" maxlength="500" placeholder="اكتب رسالتك أو رابط المفاجأة هنا..."></textarea><button class="button button-primary" id="makeQR">أنشئ QR Code <span>✦</span></button><div class="qr-output" id="qrOutput"><div class="qr-placeholder"><span>⌗</span><small>الـ QR هيظهر هنا</small></div></div><button class="download-link" id="downloadQR" disabled>تحميل صورة QR ↓</button><p class="qr-note">ملاحظة: الكود يفتح النص أو الرابط الذي أدخلته. نشر صفحة هديتك برابط مستقل يتم بعد تجهيزها.</p></div></div></section>
 
-<!-- FAQ -->
-<section class="section" id="faq">
-  <p class="eyebrow center">الأسئلة الشائعة</p>
-  <h2>أسئلة بتتكرر</h2>
-  <div class="faq" id="faqList"></div>
-</section>
+    <section class="why-section section-space"><div class="section-shell"><div class="section-heading reveal"><div><span class="eyebrow">ليه لحظة؟</span><h2>لأن التفاصيل<br><em>هي اللي بتفرق.</em></h2></div><p>مش بنبيع صفحة وخلاص؛ بنساعدك تقدّم إحساسك بشكل يليق بالشخص اللي اخترته.</p></div><div class="why-grid"><article><span>✦</span><h3>متفصلة ليك</h3><p>الأسماء والرسائل والألوان والتفاصيل على ذوقك.</p></article><article><span>♡</span><h3>تجربة تتعاش</h3><p>فتح ورسائل ومفاجآت صغيرة تخلي الهدية مختلفة.</p></article><article><span>∞</span><h3>ذكرياتك في مكان واحد</h3><p>صور وتواريخ وكلام بتحب تفتكره.</p></article><article><span>↗</span><h3>سهلة المشاركة</h3><p>تجربة رقمية تقدر تشاركها برابط أو QR بعد تنفيذها.</p></article></div></div></section>
 
-<!-- FINAL CTA -->
-<section class="final-cta">
-  <h2>في حد يستاهل لحظة مختلفة؟</h2>
-  <p>خلي الهدية تحكي حاجة مش هتتنسي.</p>
-  <a class="btn btn-light" href="#builder">ابدأ مفاجأتك</a>
-</section>
-</main>
+    <section class="how-section section-space" id="how"><div class="section-shell"><div class="section-heading reveal"><div><span class="eyebrow">بكل بساطة</span><h2>من فكرتك...<br><em>للحظة المفاجأة.</em></h2></div><p>خطوات بسيطة، وإحنا نساعدك ترتّب فكرتك من البداية.</p></div><div class="how-steps"><article><span>01</span><h3>اختار المناسبة</h3><p>حدد الشخص واللحظة اللي عايز تحتفل بيها.</p></article><article><span>02</span><h3>صمّم فكرتك</h3><p>اختار نوع التجربة واكتب التفاصيل.</p></article><article><span>03</span><h3>ابعت طلبك</h3><p>راجع الملخص وابعته علشان نتواصل معاك.</p></article><article><span>04</span><h3>استلم المفاجأة</h3><p>بعد الاتفاق والتنفيذ، تستلم رابط تجربتك.</p></article></div><p class="pricing-note">التكلفة بتختلف حسب نوع التجربة والتخصيص. <a href="#builder">جهّز فكرتك</a> واطلب عرض سعر.</p></div></section>
 
-<footer>
-  <a class="logo" href="#top"><span class="logo-en" dir="ltr">LAHZA</span><span class="logo-ar">لحظة</span></a>
-  <p>مش مجرد هدية... دي لحظة بتفضل عايشة.</p>
-  <nav aria-label="روابط الفوتر">
-    <a href="#categories">اكتشف الهدايا</a><a href="#experiences">التجارب</a><a href="#builder">صانع المفاجآت</a><a href="#faq">الأسئلة الشائعة</a>
-  </nav>
-  <p><a href="https://t.me/lahza_gifts_bot" target="_blank" rel="noopener">بوت الطلبات على تيليجرام</a></p>
-  <small>© <span id="year"></span> LAHZA لحظة — كل الحقوق محفوظة</small>
-</footer>
+    <section class="faq-section section-space" id="faq"><div class="section-shell faq-layout"><div><span class="eyebrow">عندك سؤال؟</span><h2>خلينا نوضّح<br><em>كل حاجة.</em></h2><p>لو عندك استفسار مش موجود هنا، ابعتلنا من خلال طلبك.</p></div><div class="faq-list"><details><summary>يعني إيه هدية رقمية؟ <span>＋</span></summary><p>تجربة أو صفحة إلكترونية معمولة مخصوص لشخص، ممكن تضم رسالة وصور وتفاصيل تفاعلية.</p></details><details><summary>هل أقدر أضيف صوري ورسائلي؟ <span>＋</span></summary><p>أكيد، تقدر تبعت الصور والنصوص المطلوبة بعد التواصل وتأكيد تفاصيل التنفيذ.</p></details><details><summary>هل التصميم بيتعمل مخصوص؟ <span>＋</span></summary><p>بنحدد شكل التجربة والألوان والمحتوى حسب المناسبة والفكرة المتفق عليها.</p></details><details><summary>هل الهدية تشتغل على الموبايل؟ <span>＋</span></summary><p>التجارب مصممة لتكون مناسبة للموبايل والكمبيوتر، مع مراعاة سهولة الاستخدام.</p></details><details><summary>هل أقدر أشاركها برابط أو QR؟ <span>＋</span></summary><p>بعد تنفيذ ونشر تجربتك، تقدر تشارك رابطها، وممكن نجهز QR يفتح الرابط.</p></details><details><summary>إزاي أعرف السعر؟ <span>＋</span></summary><p>السعر حسب نوع التجربة ومستوى التخصيص. ابعت تفاصيل فكرتك علشان نحدد عرض مناسب.</p></details></div></div></section>
 
-<script src="js/config.js"></script>
-<script src="js/vendor/qrcode.min.js"></script>
-<script src="js/app.js"></script>
-</body>
-</html>
+    <section class="final-cta"><div class="final-decoration">♡</div><span class="eyebrow">YOUR MOMENT STARTS HERE</span><h2>في حد يستاهل<br><em>لحظة مختلفة؟</em></h2><p>خلي الهدية تحكي حاجة مش هتتنسي.</p><a class="button button-light" href="#builder">ابدأ مفاجأتك <span>←</span></a></section>
+  </main>
+  <footer class="site-footer"><div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark">L</span><span><b>LAHZA</b><small>لحظة</small></span></a><p>مش مجرد هدية...<br>دي لحظة بتفضل عايشة.</p><a href="#top" class="back-top">ارجع لفوق ↑</a></div><div class="footer-bottom"><span>© <span id="year"></span> LAHZA. كل لحظة وليها حكاية.</span><span>MADE WITH <b>♡</b></span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
