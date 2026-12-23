@@ -43,7 +43,7 @@
     }
   };
   let activeDemo = 'envelope';
-  function showDemo(name) { activeDemo = name; stage.replaceChildren(demos[name]()); $$('.experience-tab').forEach(tab => { const active = tab.dataset.demo === name; tab.classList.toggle('active', active); tab.setAttribute('aria-selected', String(active)); }); }
+  function showDemo(name) { activeDemo = name; stage.classList.remove('stage-enter'); stage.classList.add('stage-changing'); window.setTimeout(() => { stage.replaceChildren(demos[name]()); stage.classList.remove('stage-changing'); stage.classList.add('stage-enter'); }, 180); $$('.experience-tab').forEach(tab => { const active = tab.dataset.demo === name; tab.classList.toggle('active', active); tab.setAttribute('aria-selected', String(active)); }); }
   $$('.experience-tab').forEach(tab => tab.addEventListener('click', () => showDemo(tab.dataset.demo)));
   $('#replayDemo').addEventListener('click', () => showDemo(activeDemo)); showDemo(activeDemo);
 
@@ -118,5 +118,101 @@
   const revealItems = $$('.reveal');
   if ('IntersectionObserver' in window) { const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .12 }); revealItems.forEach(item => observer.observe(item)); }
   else revealItems.forEach(item => item.classList.add('visible'));
+
+  // Advanced motion: reveal all meaningful content as it enters the viewport.
+  const motionTargets = $$('.section-heading, .category-card, .experience-tab, .timeline-item, .why-grid article, .how-steps article');
+  motionTargets.forEach((node, index) => { node.classList.add('motion-reveal'); node.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 75}ms`); });
+  if ('IntersectionObserver' in window) {
+    const motionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('motion-visible'); motionObserver.unobserve(entry.target); }
+    }), { threshold: .12, rootMargin: '0px 0px -35px 0px' });
+    motionTargets.forEach(node => motionObserver.observe(node));
+  } else motionTargets.forEach(node => node.classList.add('motion-visible'));
+
+  // Storytelling timeline: each memory expands on tap/click and supports keyboard access.
+  $$('.timeline-item').forEach((item, index) => {
+    item.setAttribute('role', 'button'); item.setAttribute('tabindex', '0');
+    item.setAttribute('aria-expanded', 'false');
+    const toggleStory = () => {
+      const wasOpen = item.classList.contains('expanded');
+      $$('.timeline-item').forEach(other => { other.classList.remove('expanded'); other.setAttribute('aria-expanded', 'false'); });
+      if (!wasOpen) { item.classList.add('expanded'); item.setAttribute('aria-expanded', 'true'); }
+    };
+    item.addEventListener('click', toggleStory);
+    item.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleStory(); } });
+  });
+
+  // Desktop-only 3D tilt: disabled on touch devices and reduced-motion preferences.
+  const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canTilt) {
+    $$('.category-card, .why-grid article, .timeline-card, .qr-tool, .builder-card').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        card.style.setProperty('--tilt-x', `${(-y * 3).toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${(x * 3).toFixed(2)}deg`);
+      });
+      card.addEventListener('pointerleave', () => { card.style.setProperty('--tilt-x', '0deg'); card.style.setProperty('--tilt-y', '0deg'); });
+    });
+  }
+
+  // Custom cursor only on desktop. Native cursor remains on touch screens.
+  if (canTilt) {
+    const dot = $('.cursor-dot'), aura = $('.cursor-aura'); let pointerFrame = 0, px = 0, py = 0;
+    document.body.classList.add('has-custom-cursor');
+    window.addEventListener('pointermove', event => {
+      px = event.clientX; py = event.clientY;
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(() => {
+        dot.style.left = `${px}px`; dot.style.top = `${py}px`;
+        aura.style.left = `${px}px`; aura.style.top = `${py}px`; pointerFrame = 0;
+      });
+    }, { passive: true });
+    $$('a,button,input,textarea,summary').forEach(el => {
+      el.addEventListener('pointerenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('pointerleave', () => document.body.classList.remove('cursor-hover'));
+    });
+  }
+
+  // Optional original ambient soundscape generated locally with Web Audio.
+  // It starts only after an explicit user gesture; no audio file or external service is used.
+  const soundToggle = $('#soundToggle');
+  let audioContext = null, ambientNodes = [], soundOn = false;
+  function startAmbient() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) { toast('المتصفح لا يدعم تشغيل الأجواء الصوتية.'); return false; }
+    if (!audioContext) audioContext = new AudioCtx();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    const master = audioContext.createGain(); master.gain.setValueAtTime(0, audioContext.currentTime); master.gain.linearRampToValueAtTime(.035, audioContext.currentTime + 1.8); master.connect(audioContext.destination);
+    [174.61, 220, 261.63].forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain();
+      oscillator.type = index === 1 ? 'sine' : 'triangle'; oscillator.frequency.value = frequency;
+      gain.gain.value = index === 0 ? .35 : .19; oscillator.connect(gain); gain.connect(master); oscillator.start(); ambientNodes.push(oscillator, gain);
+    });
+    ambientNodes.push(master); return true;
+  }
+  function stopAmbient() {
+    if (!audioContext || !ambientNodes.length) return;
+    const master = ambientNodes[ambientNodes.length - 1];
+    try { master.gain.cancelScheduledValues(audioContext.currentTime); master.gain.setTargetAtTime(0, audioContext.currentTime, .18); } catch (_) {}
+    const nodes = ambientNodes; ambientNodes = [];
+    window.setTimeout(() => nodes.forEach(node => { try { if (node.stop) node.stop(); if (node.disconnect) node.disconnect(); } catch (_) {} }), 900);
+  }
+  soundToggle.addEventListener('click', () => {
+    if (!soundOn) { soundOn = startAmbient(); }
+    else { stopAmbient(); soundOn = false; }
+    soundToggle.setAttribute('aria-pressed', String(soundOn));
+    soundToggle.setAttribute('aria-label', soundOn ? 'إيقاف الأجواء الصوتية' : 'تشغيل الأجواء الصوتية');
+    $('.tool-label', soundToggle).textContent = soundOn ? 'إيقاف' : 'الصوت';
+    if (soundOn) toast('تم تشغيل أجواء صوتية هادئة.');
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && soundOn) { stopAmbient(); soundOn = false; soundToggle.setAttribute('aria-pressed', 'false'); $('.tool-label', soundToggle).textContent = 'الصوت'; } });
+
+  // Small magnetic response for primary actions, desktop only.
+  if (canTilt) $$('.button-primary, .nav-cta').forEach(button => {
+    button.addEventListener('pointermove', event => { const r = button.getBoundingClientRect(); const dx = (event.clientX - r.left - r.width / 2) * .035; const dy = (event.clientY - r.top - r.height / 2) * .035; button.style.transform = `translate(${dx}px,${dy}px)`; });
+    button.addEventListener('pointerleave', () => { button.style.transform = ''; });
+  });
+
   $('#year').textContent = new Date().getFullYear();
 })();

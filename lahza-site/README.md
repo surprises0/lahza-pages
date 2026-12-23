@@ -44,3 +44,15 @@ const CONFIG = { whatsapp: "201XXXXXXXXX" };
 - رقم واتساب غير مضبوط افتراضيًا. أضفه في `config.js` قبل استقبال الطلبات.
 - قسم Timeline يحتوي على أمثلة توضيحية، وليست ذكريات أو شهادات عملاء حقيقية.
 - لا توجد قاعدة بيانات أو لوحة تحكم أو تخزين دائم للطلبات في هذه النسخة.
+
+
+## Advanced interactions
+
+- Cinematic intro curtain and section reveal transitions.
+- Desktop-only subtle 3D tilt, magnetic buttons, and custom cursor. Touch devices keep the native cursor and avoid tilt processing.
+- Interactive memory timeline: select a memory card to expand it.
+- Optional ambient soundscape generated locally through Web Audio. It starts only after the visitor taps the sound control; it is not a licensed song or external audio track.
+- Experience demo changes use a short cinematic transition.
+- All motion respects `prefers-reduced-motion`; heavy pointer effects are disabled on touch screens.
+
+No new backend, API key, or paid service is required for these additions.
