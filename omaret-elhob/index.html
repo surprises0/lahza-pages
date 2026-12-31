@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عمارة الحب — لحظة</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--night:#141033;--violet:#3b1d6e;--magenta:#ff2e88;--lav:#c9b8ff;--gold:#ffd166;--cream:#fff6e9}
+html,body{height:100%;overflow:hidden}
+body{font-family:Cairo,system-ui,sans-serif;background:linear-gradient(180deg,#0d0a2e 0%,#241257 45%,#4a1e6e 78%,#7a2a63 100%);color:var(--cream);touch-action:none;user-select:none}
+#stars{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+#moon{position:fixed;top:3%;left:4%;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#ffe9a8 60%,#f5c86b);box-shadow:0 0 42px 12px rgba(255,220,140,.45);animation:moonFloat 6s ease-in-out infinite}
+#moon::after{content:"";position:absolute;top:12px;inset-inline-start:14px;width:13px;height:13px;border-radius:50%;background:rgba(230,190,110,.55);box-shadow:22px 18px 0 -3px rgba(230,190,110,.5),6px 30px 0 -5px rgba(230,190,110,.45)}
+@keyframes moonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cloud{position:fixed;width:150px;height:38px;border-radius:999px;background:rgba(220,205,255,.16);filter:blur(2px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cloud::before{width:64px;height:64px;top:-30px;inset-inline-start:26px}
+.cloud::after{width:44px;height:44px;top:-18px;inset-inline-end:24px}
+@keyframes drift{from{transform:translateX(30vw)}to{transform:translateX(-120vw)}}
+header{position:fixed;top:0;inset-inline:0;text-align:center;padding:12px 64px 0;z-index:30;pointer-events:none}
+header .brand{font-size:13px;font-weight:800;letter-spacing:.35em;color:var(--lav)}
+header h1{font-family:Amiri,serif;font-size:clamp(30px,8vw,48px);line-height:1.15;text-shadow:0 4px 24px rgba(255,46,136,.55)}
+header p{font-size:clamp(14px,4vw,17px);font-weight:700;color:#ffe3f1}
+#scene{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center}
+#buildingWrap{position:relative;width:min(76vw,430px);height:min(66dvh,600px);margin-bottom:11dvh;margin-left:48px;transform-origin:50% 100%}
+#roof{position:absolute;top:-46px;inset-inline:-4%;height:52px;z-index:5}
+#roof .slab{position:absolute;bottom:0;inset-inline:0;height:16px;border-radius:8px;background:linear-gradient(180deg,#5a2a86,#3a1a63);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#roofSign{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#1d0f42;border:2px solid var(--magenta);color:#ffd7ea;font-weight:900;font-size:clamp(15px,4.4vw,20px);padding:5px 22px;border-radius:999px;box-shadow:0 0 22px rgba(255,46,136,.75),inset 0 0 14px rgba(255,46,136,.5);white-space:nowrap;animation:neon 3.2s ease-in-out infinite}
+@keyframes neon{0%,100%{box-shadow:0 0 22px rgba(255,46,136,.75),inset 0 0 14px rgba(255,46,136,.5)}50%{box-shadow:0 0 34px rgba(255,46,136,1),inset 0 0 20px rgba(255,46,136,.8)}}
+#antenna{position:absolute;bottom:16px;inset-inline-end:9%;width:3px;height:64px;background:#8f7cc9}
+#antenna::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 16px #ff4d6d;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+#building{position:absolute;inset:0;border-radius:18px 18px 6px 6px;background:linear-gradient(180deg,#4b2578,#351a63 55%,#2a1452);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 2px rgba(201,184,255,.18);overflow:hidden}
+#building::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 26px,rgba(255,255,255,.045) 26px 28px),repeating-linear-gradient(90deg,transparent 0 44px,rgba(0,0,0,.10) 44px 46px)}
+.floor{position:relative;height:20%;display:flex;align-items:center;justify-content:space-around;padding:0 9%;border-bottom:3px solid rgba(201,184,255,.16)}
+.floor .num{position:absolute;z-index:5;inset-inline-start:10px;top:8px;font-size:11px;font-weight:900;color:rgba(201,184,255,.75);background:rgba(20,16,51,.55);padding:1px 8px;border-radius:999px}
+.win{position:relative;width:23%;max-width:86px;aspect-ratio:.82;border-radius:12px 12px 5px 5px;background:linear-gradient(180deg,#22104d,#180b3a);border:3px solid #6d4bb0;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;overflow:hidden}
+.win::before,.win::after{content:"";position:absolute;top:0;bottom:0;width:34%;background:repeating-linear-gradient(90deg,#8e2a6e 0 5px,#a83a84 5px 10px);transition:transform .7s cubic-bezier(.22,1,.36,1);z-index:2}
+.win::before{inset-inline-start:0;border-end-end-radius:14px}
+.win::after{inset-inline-end:0;border-end-start-radius:14px}
+.win .sill{position:absolute;bottom:-3px;inset-inline:-6px;height:7px;border-radius:4px;background:#7a56c4;z-index:3}
+.win .glow{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 68%,#ffe9b0,#ffb85c 58%,#e07b39);opacity:0;transition:opacity .6s}
+.win .heart{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) scale(.4);font-size:clamp(20px,6vw,30px);opacity:0;transition:.5s cubic-bezier(.34,1.8,.64,1);z-index:4;filter:drop-shadow(0 3px 8px rgba(255,46,136,.8))}
+.win.lit{box-shadow:0 0 26px rgba(255,184,92,.75)}
+.win.lit .glow{opacity:1}
+.win.lit::before{transform:translateX(108%)}
+.win.lit::after{transform:translateX(-108%)}
+[dir=rtl] .win.lit::before{transform:translateX(108%)}
+[dir=rtl] .win.lit::after{transform:translateX(-108%)}
+.win.lit .heart{opacity:1;transform:translate(-50%,-50%) scale(1);animation:beat 1.5s ease-in-out infinite}
+@keyframes beat{0%,100%{scale:1}18%{scale:1.22}36%{scale:1}}
+.win:active{transform:scale(.93)}
+#doorFloor{height:20%}
+#door{position:relative;width:26%;max-width:104px;height:92%;align-self:flex-end;border-radius:52px 52px 0 0;background:linear-gradient(180deg,#ff5da2,#c2185b);border:4px solid #ffd166;border-bottom:none;cursor:pointer;box-shadow:0 0 30px rgba(255,46,136,.55);transition:transform .25s}
+#door::before{content:"";position:absolute;inset:10px 12px 0;border-radius:44px 44px 0 0;border:2px dashed rgba(255,246,233,.65);border-bottom:none}
+#door .knob{position:absolute;top:52%;inset-inline-start:14px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#e8a93d);box-shadow:0 0 10px rgba(255,209,102,.9)}
+#door:active{transform:scale(.96)}
+.lamp{width:15%;text-align:center;font-size:clamp(20px,6vw,30px);animation:sway 3.4s ease-in-out infinite;transform-origin:top center;filter:drop-shadow(0 0 12px rgba(255,209,102,.95))}
+@keyframes sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+#ground{position:fixed;bottom:0;inset-inline:0;height:9dvh;background:linear-gradient(180deg,#2a1452,#150a33);border-top:3px solid rgba(201,184,255,.25);z-index:4}
+#ground::before{content:"";position:absolute;top:14px;inset-inline:6%;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--gold) 0 26px,transparent 26px 52px);opacity:.55}
+#elevator{position:absolute;left:-46px;bottom:0;width:42px;height:100%;z-index:6}
+#rail{position:absolute;left:50%;top:-4%;bottom:0;width:5px;transform:translateX(-50%);border-radius:4px;background:repeating-linear-gradient(180deg,#c9b8ff 0 10px,#6d4bb0 10px 20px);opacity:.8}
+#car{position:absolute;left:50%;bottom:0;width:46px;height:56px;transform:translate(-50%,0);border-radius:14px;background:linear-gradient(180deg,#ffd166,#f59e4c);border:3px solid #fff0d0;box-shadow:0 0 26px rgba(255,209,102,.85);cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:7}
+#car:active{cursor:grabbing}
+#car .pulse{position:absolute;inset:-13px;border-radius:20px;border:3px solid rgba(255,209,102,.75);animation:pulse 1.7s ease-out infinite;pointer-events:none}
+@keyframes pulse{from{transform:scale(.82);opacity:1}to{transform:scale(1.28);opacity:0}}
+#hint{position:fixed;bottom:2.6dvh;inset-inline:0;text-align:center;z-index:30;font-weight:900;font-size:clamp(15px,4.4vw,19px);text-shadow:0 2px 14px rgba(0,0,0,.7);pointer-events:none;transition:opacity .4s}
+#hint .arrow{display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#msg{position:fixed;left:50%;bottom:calc(11dvh + 8px);transform:translate(-50%,18px) scale(.92);width:min(88vw,400px);z-index:40;background:rgba(29,15,66,.92);border:2px solid rgba(255,46,136,.65);border-radius:22px;padding:16px 20px;text-align:center;font-family:Amiri,serif;font-size:clamp(19px,5.4vw,24px);line-height:1.7;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 28px rgba(255,46,136,.35);opacity:0;pointer-events:none;transition:.45s cubic-bezier(.34,1.56,.64,1)}
+#msg.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#progress{position:fixed;top:calc(env(safe-area-inset-top) + 104px);inset-inline-start:14px;z-index:30;display:flex;flex-direction:column;gap:7px}
+#progress i{width:11px;height:11px;border-radius:50%;background:rgba(201,184,255,.3);border:2px solid rgba(201,184,255,.55);transition:.4s}
+#progress i.on{background:var(--gold);border-color:#fff0d0;box-shadow:0 0 13px var(--gold);transform:scale(1.3)}
+.floatHeart{position:fixed;z-index:50;pointer-events:none;animation:floatUp 2.4s ease-out forwards}
+@keyframes floatUp{to{transform:translate(var(--dx),-46dvh) rotate(var(--rot)) scale(1.35);opacity:0}}
+#finale{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 38%,rgba(255,46,136,.34),rgba(13,10,46,.88) 68%);opacity:0;pointer-events:none;transition:opacity .8s}
+#finale.show{opacity:1;pointer-events:auto}
+#finale .big{font-size:clamp(58px,17vw,92px);animation:beat 1.4s ease-in-out infinite;filter:drop-shadow(0 10px 34px rgba(255,46,136,.9))}
+#finale h2{font-family:Amiri,serif;font-size:clamp(30px,9vw,48px);margin:8px 0}
+#finale p{font-size:clamp(16px,4.8vw,20px);font-weight:700;line-height:1.9;max-width:430px}
+#again{margin-top:24px;font-family:Cairo,sans-serif;font-weight:900;font-size:17px;color:#2a1452;background:linear-gradient(180deg,#ffd166,#f59e4c);border:none;border-radius:999px;padding:13px 34px;cursor:pointer;box-shadow:0 12px 30px rgba(245,158,76,.5);transition:transform .2s}
+#again:active{transform:scale(.94)}
+@media (min-width:760px){#buildingWrap{width:470px;margin-left:0}#elevator{left:-64px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.15s!important}}
+.instant *{transition:none!important}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="moon"></div>
+<div class="cloud" style="top:13%;animation-duration:58s"></div>
+<div class="cloud" style="top:24%;animation-duration:82s;animation-delay:-34s;transform:scale(.7)"></div>
+<header>
+  <div class="brand">LAHZA • لحظة</div>
+  <h1>عمارة الحب</h1>
+  <p>كل دور بيحكي عنك حاجة</p>
+</header>
+<div id="progress"><i></i><i></i><i></i><i></i><i></i></div>
+<main id="scene">
+  <div id="buildingWrap">
+    <div id="roof"><div id="antenna"></div><div id="roofSign">السطح… آخر الحكاية</div><div class="slab"></div></div>
+    <div id="building">
+      <section class="floor" data-floor="4"><span class="num">الدور الرابع</span>
+        <div class="win" data-msg="في الدور ده خبّيت ضحكتك، عشان كل ما الدنيا تضلم أطلع أسمعها."><span class="glow"></span><span class="heart">💗</span><span class="sill"></span></div>
+        <div class="win" data-msg="وكل شباك هنا بيفتح على ذكرى، وأحلى ذكرى فيهم إنتي."><span class="glow"></span><span class="heart">✨</span><span class="sill"></span></div>
+      </section>
+      <section class="floor" data-floor="3"><span class="num">الدور التالت</span>
+        <div class="win" data-msg="هنا حطيت وعودي ليكي، وكل وعد فيهم لسه منوّر."><span class="glow"></span><span class="heart">💍</span><span class="sill"></span></div>
+        <div class="win" data-msg="ولو تعبت من الدنيا، حضنك هو الشباك اللي بيتنفس منه قلبي."><span class="glow"></span><span class="heart">🌸</span><span class="sill"></span></div>
+      </section>
+      <section class="floor" data-floor="2"><span class="num">الدور التاني</span>
+        <div class="win" data-msg="في الدور ده اتعلّمت إن الحب مش كلام، الحب إنك تفضلي."><span class="glow"></span><span class="heart">🕯️</span><span class="sill"></span></div>
+        <div class="win" data-msg="وكل يوم معاكي بيعلّي العمارة دور، وبيقرّبني من السما."><span class="glow"></span><span class="heart">💌</span><span class="sill"></span></div>
+      </section>
+      <section class="floor" data-floor="1"><span class="num">الدور الأول</span>
+        <div class="win" data-msg="أول ما شفتك، العمارة كلها نوّرت مرة واحدة."><span class="glow"></span><span class="heart">💖</span><span class="sill"></span></div>
+        <div class="win" data-msg="ومن يومها وأنا بطلع لك كل يوم، ومش عايز أنزل."><span class="glow"></span><span class="heart">🌙</span><span class="sill"></span></div>
+      </section>
+      <section class="floor" id="doorFloor" data-floor="0"><span class="num">الأرضي</span>
+        <div class="lamp">🏮</div>
+        <div id="door" data-msg="ده باب قلبي… ومفتاحه معاكي إنتي بس."><span class="knob"></span></div>
+        <div class="lamp">🏮</div>
+      </section>
+    </div>
+    <div id="elevator"><div id="rail"></div><div id="car" role="slider" aria-label="اسحب الأسانسير لفوق"><span class="pulse"></span>🛗</div></div>
+  </div>
+</main>
+<div id="ground"></div>
+<div id="hint">اسحب الأسانسير لفوق <span class="arrow">⬆️</span> ودوّر على النور</div>
+<div id="msg" role="status"></div>
+<div id="finale">
+  <div class="big">💗</div>
+  <h2>وصلنا السطح</h2>
+  <p>مهما طلعنا أدوار، ومهما عدّت أيام…<br>أحلى مكان في العمارة كلها هو جنبك إنتي.</p>
+  <button id="again">اطلع العمارة من الأول 🏢</button>
+</div>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<70;i++){const s=document.createElement('i');s.className='star';const z=1+Math.random()*2.4;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*62}%;width:${z}px;height:${z}px;animation-delay:${-Math.random()*2.6}s`;stars.appendChild(s)}
+const wrap=document.getElementById('buildingWrap'),car=document.getElementById('car'),msg=document.getElementById('msg'),hint=document.getElementById('hint'),finale=document.getElementById('finale');
+const dots=[...document.querySelectorAll('#progress i')];
+const floors=[...document.querySelectorAll('.floor')];
+let level=0,dragging=false,startY=0,startLevel=0,msgTimer;
+function carY(l){const h=wrap.clientHeight;return -(l*(h/5))-(l===5?h*.06:0)}
+function render(l,animate=true){
+  car.style.transition=animate?'transform .85s cubic-bezier(.22,1.2,.36,1)':'none';
+  car.style.transform=`translate(-50%,${carY(l)}px)`;
+  wrap.style.transition=animate?'transform .85s cubic-bezier(.22,1,.36,1)':'none';
+  wrap.style.transform=`translateY(${l*7}px) scale(${1+l*.012})`;
+  floors.forEach(f=>{const fl=+f.dataset.floor;f.querySelectorAll('.win').forEach(w=>{if(fl<=l&&fl>0)w.classList.add('lit')})});
+  dots.forEach((d,i)=>d.classList.toggle('on',i<l));
+  hint.style.opacity=l>=5?0:1;
+  hint.innerHTML=l===0?'اسحب الأسانسير لفوق <span class="arrow">⬆️</span> ودوّر على النور':(l<5?'كمّل طلوع… ودوس على الشبابيك المنوّرة 💛':'');
+}
+function showMsg(text){msg.textContent=text;msg.classList.add('show');clearTimeout(msgTimer);msgTimer=setTimeout(()=>msg.classList.remove('show'),4200)}
+function hearts(x,y,n=10){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='floatHeart';h.textContent=['💗','💖','✨','💛'][i%4];h.style.cssText=`left:${x+(Math.random()*70-35)}px;top:${y}px;font-size:${16+Math.random()*20}px;--dx:${Math.random()*130-65}px;--rot:${Math.random()*70-35}deg;animation-delay:${Math.random()*.35}s`;document.body.appendChild(h);setTimeout(()=>h.remove(),3000)}}
+function goTo(l){
+  level=Math.max(0,Math.min(5,l));render(level);
+  const r=car.getBoundingClientRect();hearts(r.left+r.width/2,r.top,level===5?26:8);
+  if(level===5)setTimeout(()=>{finale.classList.add('show');hearts(innerWidth/2,innerHeight*.62,30)},950);
+}
+car.addEventListener('pointerdown',e=>{dragging=true;startY=e.clientY;startLevel=level;car.setPointerCapture(e.pointerId);car.querySelector('.pulse')?.remove()});
+car.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const step=wrap.clientHeight/5,dy=startY-e.clientY;
+  const raw=startLevel+dy/step,clamped=Math.max(0,Math.min(5,raw));
+  car.style.transition='none';car.style.transform=`translate(-50%,${carY(clamped)}px)`;
+  const near=Math.round(clamped);
+  if(near!==level){level=near;render(level,false);const r=car.getBoundingClientRect();hearts(r.left+r.width/2,r.top,6);
+    if(level===5)setTimeout(()=>{if(level===5){finale.classList.add('show');hearts(innerWidth/2,innerHeight*.62,30)}},650)}
+});
+const endDrag=()=>{if(!dragging)return;dragging=false;render(level)};
+car.addEventListener('pointerup',endDrag);car.addEventListener('pointercancel',endDrag);
+car.addEventListener('click',()=>{if(level===0)goTo(1)});
+document.querySelectorAll('.win,#door').forEach(el=>el.addEventListener('click',e=>{
+  const fl=+el.closest('.floor').dataset.floor;
+  if(fl>level){showMsg('الأسانسير لسه ما وصلش هنا… اطلع دور دور 🛗');return}
+  el.classList.add('lit');showMsg(el.dataset.msg);hearts(e.clientX,e.clientY,9);
+}));
+addEventListener('keydown',e=>{if(e.key==='ArrowUp')goTo(level+1);if(e.key==='ArrowDown')goTo(level-1)});
+document.getElementById('again').addEventListener('click',()=>{finale.classList.remove('show');document.querySelectorAll('.win').forEach(w=>w.classList.remove('lit'));goTo(0)});
+render(0,false);
+const q=new URLSearchParams(location.search);
+if(q.has('level')){document.body.classList.add('instant');goTo(+q.get('level')||0)}
+</script>
+</body>
+</html>
